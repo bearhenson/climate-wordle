@@ -658,7 +658,7 @@ const sc=SC[mod(day,SC.length)];
 $('#scene').innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${sc.f()}</svg>`;
 document.body.style.background=sc.bg;
 {const list=PHOTOS[sc.k]||[];if(list.length){const [id,name,user]=list[mod(Math.floor(day/SC.length),list.length)],w=Math.min(2400,Math.round(Math.max(screen.width,screen.height)*(devicePixelRatio||1)/400)*400||1600),url=`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`,img=new Image(),utm='utm_source=earthword&utm_medium=referral';
-img.onload=()=>{$('#photo').style.backgroundImage=`url("${url}")`;$('#photo').classList.add('on');const c=$('#credit');c.innerHTML=`Photo by <a href="https://unsplash.com/@${user}?${utm}" target="_blank" rel="noopener">${name.replace(/[<>&"]/g,'')}</a> on <a href="https://unsplash.com/?${utm}" target="_blank" rel="noopener">Unsplash</a>`;c.hidden=false};img.src=url}}
+img.onload=()=>{$('#photo').style.backgroundImage=`url("${url}")`;$('#photo').classList.add('on');const c=$('#credit');c.innerHTML=`Photo by <a href="https://unsplash.com/@${user}?${utm}" target="_blank" rel="noopener">${name.replace(/[<>&"]/g,'')}</a> on <a href="https://unsplash.com/s/photos/nature?license=free&${utm}" target="_blank" rel="noopener">Unsplash</a>`;c.hidden=false};img.src=url}}
 $('#board').innerHTML=Array.from({length:6},()=>`<div class="row" role="row">${'<div class="tile" role="gridcell"></div>'.repeat(5)}</div>`).join('');
 const rows=[...document.querySelectorAll('.row')];
 const KR=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'];
