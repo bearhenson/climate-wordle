@@ -627,7 +627,10 @@ document.querySelectorAll('.over').forEach(o=>o.addEventListener('click',e=>{if(
 $('#helpBtn').addEventListener('click',()=>open('#helpOver'));
 $('#doneBtn').addEventListener('click',showEnd);
 $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the puzzle to see your results'));
-$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n');try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
+/* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
+const ALT={GOOSE:['geese'],MOUSE:['mice'],FOXES:['fox'],BOXES:['box'],CACTI:['cactus'],FUNGI:['fungus'],LARVA:['larvae'],LEAFY:['leaves','leaf']};
+const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
+$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(W[g.idx][1],a)}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
 $('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};closeAll();paint();toast('Practice round: new word!')});
 
 const start=data=>{
