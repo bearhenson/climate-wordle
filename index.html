@@ -69,6 +69,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ex .mini{margin:0}
 .ex .mini .tile{width:38px;height:38px;font-size:20px}
 .small{font-size:14px;color:var(--soft)}
+#doneFact{width:100%;margin:0;animation:pop .4s ease}
+#doneFact[hidden],#keys[hidden]{display:none}
+#doneFact .btn{margin-top:12px;width:100%}
 #leaves{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
 .leaf{position:absolute;top:-40px;width:18px;height:18px;border-radius:0 100%;animation:fall linear forwards}
 .aur{animation:glow 7s ease-in-out infinite alternate}
@@ -99,6 +102,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="card">
     <div id="board" role="grid" aria-label="Guesses"></div>
     <div id="keys" aria-label="Keyboard"></div>
+    <div class="fact" id="doneFact" role="status" aria-live="polite" hidden><b>Did you know?</b><span></span><button class="btn" id="doneBtn">See results</button></div>
   </div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -579,7 +583,7 @@ $('#keys').innerHTML=KR.map(r=>`<div class="kr">${[...r].map(c=>c==='+'?'<button
 const mini=(w,cls)=>[...w].map((c,i)=>`<div class="tile ${cls[i]||''}">${c}</div>`).join('');
 $('#ex1').innerHTML=mini('OCEAN',['ok']);$('#ex2').innerHTML=mini('CORAL',['','','near']);$('#ex3').innerHTML=mini('STING',['no','no','no','no','no']);
 
-const paint=()=>{const a=ans(),ks={};rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.children].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row'});
+const paint=()=>{const a=ans(),ks={},done=over();$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done)$('#doneFact span').textContent=W[g.idx][1];rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.children].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row'});
 g.guesses.forEach(w=>score(w,a).forEach((s,i)=>{const p=ks[w[i]];if(s==='ok'||(s==='near'&&p!=='ok')||!p)ks[w[i]]=s}));
 document.querySelectorAll('.k[data-k]').forEach(b=>{const s=ks[b.dataset.k];b.className='k'+(b.dataset.k.length>1?' wide':'')+(s?' '+s:'')});
 $('#sub').textContent=(g.practice?'Practice round':'No. '+num)+' · '+sc.n};
@@ -621,6 +625,7 @@ $('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return closeAll();if(document.querySelector('.over.on'))return;const k=e.key.length===1?e.key.toUpperCase():e.key;if(k==='Enter'||k==='Backspace'||/^[A-Z]$/.test(k)){e.preventDefault();press(k)}});
 document.querySelectorAll('.over').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.classList.remove('on')}));
 $('#helpBtn').addEventListener('click',()=>open('#helpOver'));
+$('#doneBtn').addEventListener('click',showEnd);
 $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the puzzle to see your results'));
 $('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n');try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
 $('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};closeAll();paint();toast('Practice round: new word!')});
