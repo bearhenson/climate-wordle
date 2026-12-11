@@ -1,7 +1,29 @@
 # Earthword
 
-A daily five-letter climate and nature word game. Guess the word in six tries; green tiles are in the right spot, gold tiles are in the word but elsewhere, grey tiles are not in it. Each day brings a new word and a new hand-drawn SVG scene (forest, ocean, mountains or aurora), and solving it unlocks a fun fact.
+A daily five-letter climate and nature word game for kids and families, made to spark joy and invite action to protect our common home.
 
-One self-contained `index.html`: plain HTML, CSS and JavaScript, no frameworks or build step. Open it in a browser to play.
+**Play it here:** https://bearhenson.github.io/climate-wordle/
 
-This is Scott's first Claude project which seemed appropriate for a "Hello World" equivalent. :) 
+## How to play
+
+Guess the word in six tries. After each guess the tiles change colour:
+
+- 🟩 Green: the letter is in the word, in the right spot.
+- 🟨 Gold: the letter is in the word, but in another spot.
+- ⬜ Grey: the letter isn't in the word.
+
+## Features
+
+- **366 daily words.** There's one climate or nature word for every date of the year, including 29 February. Each date gets the same word every year, and leap day is saved for FROGS.
+- **A new scene every day.** Hand-drawn SVG scenes (forest, ocean, mountains and aurora) take turns behind the board.
+- **Fun Earth hints.** After each missed guess, a hint card teaches something about the word. The first three hints are written by hand and get more helpful each time. Hint 4 gives the first letter, and hint 5 gives the first and last letters.
+- **"Did you know?" facts.** Finishing the puzzle unlocks a short, hopeful fact about the word. It appears on the main screen in place of the keyboard and in the results pop-up.
+- **Share your result.** "Copy result" copies your emoji grid along with the day's fact. The answer word is blanked out so you don't spoil the puzzle for friends.
+- **Stats and streaks.** The game tracks games played, win rate, current and best streak, and how many guesses each win took.
+- **Practice words.** After the daily puzzle, you can play extra rounds with random words.
+
+## How it's built
+
+Everything is in one self-contained `index.html`: plain HTML, CSS and JavaScript, with no frameworks or build step. Open it in a browser to play. Each word in the list holds its fact and its three hints.
+
+This is Scott's first Claude project which seemed appropriate for a "Hello World" equivalent. :)
