@@ -674,7 +674,9 @@ $('#ex1').innerHTML=mini('OCEAN',['ok']);$('#ex2').innerHTML=mini('CORAL',['',''
 const ALT={GOOSE:['geese'],MOUSE:['mice'],FOXES:['fox'],BOXES:['box'],CACTI:['cactus'],FUNGI:['fungus'],LARVA:['larvae'],LEAFY:['leaves','leaf']};
 /* The end-of-game fact is a random planet fact, never the answer's own and never one that names the answer. */
 const stem=a=>new RegExp([a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].join('|'),'i');
-const pickFact=(idx,seed)=>{const re=stem(W[idx][0]);for(let n=0;n<W.length;n++){const i=mod(seed+n*37,W.length);if(i!==idx&&!re.test(W[i][1]))return i}return mod(idx+1,W.length)};
+const TH={forest:/tree|forest|wood|leaf|leaves|pine|fung|moss|jungle|rainforest/i,ocean:/ocean|\bseas?\b|beach|coast|shore|fish|whale|reef|coral|wave|tide|island|dolphin|seaweed/i,mountains:/mountain|lake|glacier|peak|river|valley|cliff|waterfall|alpine/i,aurora:/night|\bsky\b|star|aurora|moon|space|arctic|polar|snow|\bice\b/i};
+const themes=t=>Object.keys(TH).filter(k=>TH[k].test(t));
+const pickFact=(idx,seed)=>{const re=stem(W[idx][0]),mine=themes(wordText(idx));for(const strict of [true,false])for(let n=0;n<W.length;n++){const i=mod(seed+n*37,W.length);if(i!==idx&&!re.test(W[i][1])&&!(strict&&themes(W[i][1]).some(t=>mine.includes(t))))return i}return mod(idx+1,W.length)};
 const fact=()=>W[g.fact??pickFact(g.idx,slot*53+29)][1];
 const hintFor=n=>{const [a,,h]=W[g.idx];return n<=3?h[n-1]:n===4?`It starts with ${a[0]}.`:`${a[0]} _ _ _ ${a[4]}`};
 const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done)$('#doneFact span').textContent=fact();
