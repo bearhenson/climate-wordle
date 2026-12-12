@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Earthword</title>
-<meta name="claude:search" content="Earthword is a daily five-letter word-guessing puzzle about climate and nature, like popular letter-guessing games. Players get six tries, with green, gold and grey tiles marking correct, misplaced and missing letters, and an on-screen keyboard. The board floats over a hand-drawn forest, ocean, mountain or aurora scene that changes each day, and a fun fact about the word appears at the end.">
+<meta name="claude:search" content="Earthword is a daily five-letter word-guessing puzzle about climate and nature, like popular letter-guessing games. Players get six tries, with green, gold and grey tiles marking correct, misplaced and missing letters, and an on-screen keyboard. The board floats over a hand-drawn forest, ocean, mountain or aurora scene that changes each day, and a random fun fact about our planet appears at the end.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -133,9 +133,9 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div class="ex"><div class="mini" id="ex2"></div><span><b>R</b> is in the word, in another spot.</span></div>
     <div class="ex"><div class="mini" id="ex3"></div><span>None of these letters are in it.</span></div>
     <ul class="perks">
-      <li><span aria-hidden="true">🏞️</span><span><b>A new scene every day.</b> Each day brings a new word, and forest, ocean, mountains and aurora take turns.</span></li>
+      <li><span aria-hidden="true">🏞️</span><span><b>A new scene every day.</b> Each day brings a new word and a new forest, ocean, mountain or aurora scene, picked so it never gives the word away.</span></li>
       <li><span aria-hidden="true">💡</span><span><b>Fun Earth hints.</b> Missed a guess? You'll get a hint that teaches you something about the word.</span></li>
-      <li><span aria-hidden="true">🌍</span><span><b>Fun facts.</b> Finish the puzzle to discover something amazing about our planet.</span></li>
+      <li><span aria-hidden="true">🌍</span><span><b>Fun facts.</b> Finish the puzzle to discover a surprise fact about our planet. It's never about the day's word.</span></li>
     </ul>
     <div class="acts"><button class="btn" data-close>Let's play</button></div>
   </div>
@@ -654,10 +654,14 @@ const score=(w,a)=>{const r=Array(5).fill('no'),left={};for(let i=0;i<5;i++){if(
 const won=()=>g.guesses.includes(ans()),over=()=>won()||g.guesses.length>=6;
 
 /* ---------- build ---------- */
-const sc=SC[mod(day,SC.length)];
+/* The scene and photo must not hint at the word: skip any scene whose theme shows up in the word's fact or hints, then pick from the rest by date alone. */
+const THEME={forest:/forest|tree|wood|leaf|leaves/i,ocean:/ocean|sea|beach|coast|shore|wave|reef|tide|tidal/i,mountains:/mountain|lake|glacier|valley|peak|snow|fjord/i,aurora:/aurora|night|star|polar|arctic|sky/i};
+const wordText=i=>[W[i][0],W[i][1],...W[i][2]].join(' ');
+const okSC=SC.filter(x=>!THEME[x.k].test(wordText(daily))),pool=okSC.length?okSC:SC;
+const sc=pool[mod(day*7+3,pool.length)];
 $('#scene').innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${sc.f()}</svg>`;
 document.body.style.background=sc.bg;
-{const list=PHOTOS[sc.k]||[];if(list.length){const [id,name,user]=list[mod(Math.floor(day/SC.length),list.length)],w=Math.min(2400,Math.round(Math.max(screen.width,screen.height)*(devicePixelRatio||1)/400)*400||1600),url=`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`,img=new Image(),utm='utm_source=earthword&utm_medium=referral';
+{const list=PHOTOS[sc.k]||[];if(list.length){const [id,name,user]=list[mod(day*5+Math.floor(day/list.length),list.length)],w=Math.min(2400,Math.round(Math.max(screen.width,screen.height)*(devicePixelRatio||1)/400)*400||1600),url=`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`,img=new Image(),utm='utm_source=earthword&utm_medium=referral';
 img.onload=()=>{$('#photo').style.backgroundImage=`url("${url}")`;$('#photo').classList.add('on');const c=$('#credit');c.innerHTML=`Photo by <a href="https://unsplash.com/@${user}?${utm}" target="_blank" rel="noopener">${name.replace(/[<>&"]/g,'')}</a> on <a href="https://unsplash.com/s/photos/nature?license=free&${utm}" target="_blank" rel="noopener">Unsplash</a>`;c.hidden=false};img.src=url}}
 $('#board').innerHTML=Array.from({length:6},()=>`<div class="row" role="row">${'<div class="tile" role="gridcell"></div>'.repeat(5)}</div>`).join('');
 const rows=[...document.querySelectorAll('.row')];
@@ -667,8 +671,13 @@ const mini=(w,cls)=>[...w].map((c,i)=>`<div class="tile ${cls[i]||''}">${c}</div
 $('#ex1').innerHTML=mini('OCEAN',['ok']);$('#ex2').innerHTML=mini('CORAL',['','','near']);$('#ex3').innerHTML=mini('STING',['no','no','no','no','no']);
 
 /* After each missed guess, show a hint: three written teaching hints, then the first letter, then the first and last letters. */
+const ALT={GOOSE:['geese'],MOUSE:['mice'],FOXES:['fox'],BOXES:['box'],CACTI:['cactus'],FUNGI:['fungus'],LARVA:['larvae'],LEAFY:['leaves','leaf']};
+/* The end-of-game fact is a random planet fact, never the answer's own and never one that names the answer. */
+const stem=a=>new RegExp([a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].join('|'),'i');
+const pickFact=(idx,seed)=>{const re=stem(W[idx][0]);for(let n=0;n<W.length;n++){const i=mod(seed+n*37,W.length);if(i!==idx&&!re.test(W[i][1]))return i}return mod(idx+1,W.length)};
+const fact=()=>W[g.fact??pickFact(g.idx,slot*53+29)][1];
 const hintFor=n=>{const [a,,h]=W[g.idx];return n<=3?h[n-1]:n===4?`It starts with ${a[0]}.`:`${a[0]} _ _ _ ${a[4]}`};
-const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done)$('#doneFact span').textContent=W[g.idx][1];
+const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done)$('#doneFact span').textContent=fact();
 $('#hint').hidden=done||!miss;if(!done&&miss){$('#hint b').textContent=`💡 Hint ${miss} of 5`;$('#hint span').textContent=hintFor(miss)}rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.children].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row'});
 g.guesses.forEach(w=>score(w,a).forEach((s,i)=>{const p=ks[w[i]];if(s==='ok'||(s==='near'&&p!=='ok')||!p)ks[w[i]]=s}));
 document.querySelectorAll('.k[data-k]').forEach(b=>{const s=ks[b.dataset.k];b.className='k'+(b.dataset.k.length>1?' wide':'')+(s?' '+s:'')});
@@ -685,7 +694,7 @@ const closeAll=()=>document.querySelectorAll('.over').forEach(o=>o.classList.rem
 const showEnd=()=>{const a=ans(),w=won(),s=st.stats;
 $('#endH').textContent=w?['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]:'So close!';
 $('#endWord').innerHTML=mini(a,Array(5).fill(w?'ok':'no'));
-$('#endFact span').textContent=W[g.idx][1];
+$('#endFact span').textContent=fact();
 const pct=s.played?Math.round(s.won/s.played*100):0;
 $('#stats').innerHTML=[[s.played,'Played'],[pct,'Win %'],[s.streak,'Streak'],[s.best,'Best']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
 const mx=Math.max(1,...s.dist),me=!g.practice&&w?g.guesses.length-1:-1;
@@ -714,10 +723,9 @@ $('#helpBtn').addEventListener('click',()=>open('#helpOver'));
 $('#doneBtn').addEventListener('click',showEnd);
 $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the puzzle to see your results'));
 /* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
-const ALT={GOOSE:['geese'],MOUSE:['mice'],FOXES:['fox'],BOXES:['box'],CACTI:['cactus'],FUNGI:['fungus'],LARVA:['larvae'],LEAFY:['leaves','leaf']};
 const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
-$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(W[g.idx][1],a)}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
-$('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};closeAll();paint();toast('Practice round: new word!')});
+$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
+$('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));closeAll();paint();toast('Practice round: new word!')});
 
 const start=data=>{
  if(data&&data.g&&typeof data.g.idx==='number')g=data.g;
