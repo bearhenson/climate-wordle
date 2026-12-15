@@ -19,7 +19,7 @@ Guess the word in six tries. After each guess the tiles change colour:
 - **A daily nature photo.** Each scene has 12 free nature photos from [Unsplash](https://unsplash.com/s/photos/nature?license=free), so 48 in all, and a new one, from whichever scene the day gets, shows behind the puzzle each day. A small credit under the board names the photographer and links to their Unsplash profile and to Unsplash's free nature photos. The hand-drawn SVG scene shows while the photo loads, or if it can't load (for example, when you're offline).
 - **Fun Earth hints.** After each missed guess, a hint card teaches something about the word. The first three hints are written by hand and get more helpful each time. Hint 4 gives the first letter, and hint 5 gives the first and last letters.
 - **"Did you know?" facts.** Finishing the puzzle unlocks a random fun fact about our planet. It's never about the day's word, and never even mentions it. It appears on the main screen in place of the keyboard and in the results pop-up.
-- **Share your result.** "Copy result" copies your emoji grid along with the day's fact. Just in case, the answer word is blanked out so you don't spoil the puzzle for friends.
+- **Share your result.** "Copy result" copies your emoji grid along with the day's fact and a link to play the game. Just in case, the answer word is blanked out so you don't spoil the puzzle for friends.
 - **Stats and streaks.** The game tracks games played, win rate, current and best streak, and how many guesses each win took.
 - **Practice words.** After the daily puzzle, you can play extra rounds with random words.
 

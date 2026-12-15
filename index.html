@@ -724,9 +724,11 @@ document.querySelectorAll('.over').forEach(o=>o.addEventListener('click',e=>{if(
 $('#helpBtn').addEventListener('click',()=>open('#helpOver'));
 $('#doneBtn').addEventListener('click',showEnd);
 $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the puzzle to see your results'));
+/* Link friends can tap to play: this page's own address when it's on the web, else the live site. */
+const PLAY_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/climate-wordle/';
 /* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
 const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
-$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
+$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
 $('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));closeAll();paint();toast('Practice round: new word!')});
 
 const start=data=>{
