@@ -87,6 +87,11 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--key);color:var(--ink);font:700 20px Fredoka,sans-serif;cursor:pointer}
 .mini{display:flex;gap:5px;margin:8px 0 14px}
 .mini .tile{width:44px;height:44px;font-size:24px}
+.endw{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 14px}
+.endw .mini{margin:0;flex:none}
+.wiki{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;box-sizing:border-box;border-radius:12px;background:var(--key);color:var(--ink);font:600 16px Fredoka,sans-serif;text-decoration:none}
+@container (max-width:370px){.wiki{padding:0}.wiki .t{display:none}}
+.wiki:hover{background:var(--keyh)}
 .fact{background:light-dark(#e8f3e4,#1c2c24);border-radius:18px;padding:14px 16px;margin:4px 0 18px}
 .fact b{display:block;font:600 16px Fredoka,sans-serif;color:var(--ok);margin-bottom:2px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;margin-bottom:14px}
@@ -194,7 +199,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="sheet">
     <button class="x" data-close aria-label="Close">×</button>
     <h2 id="endH">Brilliant!</h2>
-    <div class="mini" id="endWord"></div>
+    <div class="endw"><div class="mini" id="endWord"></div><a class="wiki" id="endWiki" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span class="t" aria-hidden="true">Wikipedia</span></a></div>
     <div class="fact" id="endFact"><b>Did you know?</b><span></span></div>
     <div class="stats" id="stats"></div>
     <div class="dist" id="dist"></div>
@@ -699,6 +704,10 @@ st.stats=Object.assign({played:0,won:0,streak:0,best:0,dist:[0,0,0,0,0,0],last:n
 let g,busy=false;
 const save=()=>{if(g.practice)return;st.day=day;st.guesses=g.guesses;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const ans=()=>W[g.idx][0];
+const WIKI={ABYSS:"Abyssal zone",ADOPT:"Wildlife conservation",ALIVE:"Life",ASHES:"Volcanic ash",ASTER:"Aster (genus)",AZURE:"Azure (color)",BALSA:"Ochroma",BARNS:"Barn",BATHS:"Bird bath",BEAKS:"Beak",BEANS:"Bean",BEARS:"Bear",BIKES:"Bicycle",BIRDS:"Bird",BLADE:"Leaf",BLOOM:"Flower",BOGGY:"Bog",BOOKS:"Library",BOXES:"Nest box",BRAVE:"Courage",BROOK:"Stream",BULBS:"Bulb",BUNNY:"Rabbit",BUSES:"Bus",CACTI:"Cactus",CAVES:"Cave",CEDAR:"Cedrus",CELLS:"Cell (biology)",CHAIN:"Food chain",CHICK:"Chicken",CHIMP:"Chimpanzee",CHIRP:"Bird vocalization",CLAMS:"Clam",CLEAN:"Litter",CLIMB:"Climbing",COCOA:"Cocoa bean",COMBS:"Honeycomb",CONES:"Cone (botany)",CORKS:"Cork (material)",COUNT:"Citizen science",CRABS:"Crab",CRANE:"Crane (bird)",CREEK:"Stream",CROAK:"Frog",CROPS:"Crop",CROWN:"Crown (botany)",CROWS:"Crow",CRUST:"Crust (geology)",CYCLE:"Water cycle",DAISY:"Bellis perennis",DANCE:"Waggle dance",DATES:"Date palm",DELTA:"River delta",DOVES:"Columbidae",DRIFT:"Drift seed",DRIPS:"Drop (liquid)",DRONE:"Unmanned aerial vehicle",DUCKS:"Duck",DUNES:"Dune",ELDER:"Sambucus",FALLS:"Waterfall",FARMS:"Farm",FAWNS:"Deer",FERNS:"Fern",FIELD:"Field (agriculture)",FLAKE:"Snowflake",FLOCK:"Flock (birds)",FLOWS:"Ocean current",FLUFF:"Taraxacum",FOALS:"Foal",FOGGY:"Fog",FOXES:"Fox",FROGS:"Frog",FUNGI:"Fungus",GATOR:"Alligator",GIANT:"Blue whale",GIFTS:"Gift",GILLS:"Gill",GLADE:"Glade (geography)",GLASS:"Glass recycling",GLIDE:"Flying squirrel",GLOWS:"Bioluminescence",GOALS:"Sustainable Development Goals",GOATS:"Goat",GORSE:"Ulex",GRASS:"Poaceae",GROVE:"Grove (nature)",GULLS:"Gull",HAPPY:"Happiness",HARES:"Hare",HATCH:"Egg",HAWKS:"Hawk",HERBS:"Herb",HERDS:"Herd",HILLS:"Hill",HIPPO:"Hippopotamus",HIVES:"Beehive",HOLLY:"Ilex aquifolium",HOMES:"Home",HOOTS:"Owl",HORNS:"Horn (anatomy)",HOTEL:"Insect hotel",HOWLS:"Howling",HYDRO:"Hydropower",ISLES:"Island",JELLY:"Jellyfish",JOEYS:"Kangaroo",KAPOK:"Ceiba pentandra",KITES:"Red kite",KIWIS:"Kiwi (bird)",LAKES:"Lake",LARKS:"Lark",LEAFY:"Leaf",LILAC:"Syringa vulgaris",LIONS:"Lion",LOAMY:"Loam",LODGE:"Beaver",LOONS:"Loon",LOTUS:"Nelumbo nucifera",LUNAR:"Moon",LUPIN:"Lupinus",MANTA:"Manta ray",MEALS:"Plant-based diet",MENDS:"Visible mending",MESAS:"Mesa",MISTY:"Mist",MOLES:"Mole (animal)",MOORS:"Moorland",MOSSY:"Moss",MOTHS:"Moth",MUDDY:"Mudflat",NESTS:"Bird nest",NEWTS:"Newt",NYMPH:"Nymph (biology)",ORCAS:"Orca",OWLET:"Owl",OZONE:"Ozone layer",PALMS:"Arecaceae",PANDA:"Giant panda",PANEL:"Solar panel",PAPER:"Paper recycling",PARKS:"Park",PATHS:"Wildlife crossing",PEAKS:"Summit",PEARS:"Pear",PIKAS:"Pika",PINES:"Pine",PLUGS:"Standby power",PLUME:"Feather",PLUMS:"Plum",POLAR:"Polar regions",PONDS:"Pond",POPPY:"Papaver rhoeas",POUCH:"Pelican",PRIDE:"Lion",PRISM:"Prism (optics)",PULSE:"Legume",PUMAS:"Cougar",PUMPS:"Heat pump",PURRS:"Purr",QUEEN:"Queen bee",QUILL:"Porcupine",RAINS:"Rain",RAINY:"Rain",RAVEN:"Common raven",REEDS:"Phragmites",REEFS:"Coral reef",RENEW:"Renewable energy",RHINO:"Rhinoceros",ROBIN:"European robin",ROOFS:"Green roof",ROOTS:"Root",ROSES:"Rose",ROWAN:"Sorbus aucuparia",SAILS:"Sail",SALTY:"Seawater",SCENT:"Odor",SCRAP:"Compost",SEALS:"Pinniped",SEDGE:"Cyperaceae",SEEDS:"Seed",SHADE:"Shade (shadow)",SHARE:"Sharing",SHELL:"Seashell",SHOAL:"Shoaling and schooling",SHORE:"Coast",SILKS:"Spider silk",SKIES:"Sky",SLUGS:"Slug",SNOWY:"Snow",SOARS:"Bird flight",SOILS:"Soil",SOLAR:"Solar energy",SONAR:"Animal echolocation",SONGS:"Whale vocalization",SPAWN:"Spawning",SPOTS:"Leopard",SPUDS:"Potato",STALK:"Plant stem",STARS:"Star",STEMS:"Plant stem",STONE:"Rock (geology)",STUMP:"Tree stump",SUNNY:"Sunlight",SWANS:"Swan",SWAPS:"Clothing swap",SWIFT:"Swift (bird)",SYRUP:"Maple syrup",TAILS:"Tail",TERNS:"Tern",THORN:"Thorns, spines, and prickles",TIDAL:"Tidal power",TIDES:"Tide",TOADS:"Toad",TOOLS:"Tool library",TOTES:"Tote bag",TREES:"Tree",TRUNK:"Trunk (botany)",TUSKS:"Tusk",TWIGS:"Twig",UNITE:"Paris Agreement",URBAN:"Urban area",VINES:"Vine",VOLES:"Vole",WALKS:"Walking",WASPS:"Wasp",WASTE:"Food loss and waste",WATTS:"Watt",WAVES:"Wind wave",WEEDS:"Weed",WINDY:"Wind",WINGS:"Wing",WOODS:"Forest",WORMS:"Earthworm",WRAPS:"Gift wrapping",WRENS:"Wren",YOUTH:"Fridays for Future"};
+// Any word not listed links to the article named after the word itself.
+const wiki=w=>'https://en.wikipedia.org/wiki/'+encodeURIComponent((WIKI[w]||w[0]+w.slice(1).toLowerCase()).replace(/ /g,'_')).replace(/%2C/g,',');
+
 const score=(w,a)=>{const r=Array(5).fill('no'),left={};for(let i=0;i<5;i++){if(w[i]===a[i])r[i]='ok';else left[a[i]]=(left[a[i]]||0)+1}for(let i=0;i<5;i++)if(r[i]!=='ok'&&left[w[i]]){r[i]='near';left[w[i]]--}return r};
 const won=()=>g.guesses.includes(ans()),over=()=>won()||g.guesses.length>=6;
 
@@ -762,6 +771,7 @@ const closeAll=()=>document.querySelectorAll('.over').forEach(o=>o.classList.rem
 const showEnd=()=>{const a=ans(),w=won(),s=st.stats;
 $('#endH').textContent=w?['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]:'So close!';
 $('#endWord').innerHTML=mini(a,Array(5).fill(w?'ok':'no'));
+const wl=$('#endWiki');wl.href=wiki(a);wl.setAttribute('aria-label','Learn about '+a.toLowerCase()+' on Wikipedia (opens in a new tab)');wl.title='Learn about '+a.toLowerCase()+' on Wikipedia';
 $('#endFact span').textContent=fact();
 const pct=s.played?Math.round(s.won/s.played*100):0;
 $('#stats').innerHTML=[[s.played,'Played'],[pct,'Win %'],[s.streak,'Streak'],[s.best,'Best']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
