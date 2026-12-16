@@ -1,0 +1,83 @@
+# Earthword roadmap
+
+As of 16 December 2026. Notion is the master copy of this file.
+
+## Vision and principles
+
+Earthword is a free daily word game that leaves kids and families a little happier about the planet and a little more ready to help it. The game is in good shape; the biggest gap is the second half of the goal, turning a moment of joy into a small action.
+
+- **Joy first.** Every screen should feel warm and playful, never preachy or scary.
+- **Hopeful facts.** Facts celebrate what nature does and what people are doing right.
+- **Kid-safe and private.** No accounts, ads, trackers or data leaving the device.
+- **Simple to run.** One self-contained page on GitHub Pages, no build step, no server costs.
+- **Original.** Its own name, look and words, borrowing no other game's branding.
+- **Never spoil.** Hints, facts, photos and shared results never give the answer away.
+
+## Where the game is today
+
+Earthword is live at [bearhenson.github.io/climate-wordle](https://bearhenson.github.io/climate-wordle/) with a full year of words and most of the core game done.
+
+| Area | What's shipped |
+| --- | --- |
+| Daily puzzle | 366 five-letter climate and nature words, one per date, same word each year, FROGS on 29 February |
+| Hints | Three hand-written teaching hints, then first letter, then first and last letters |
+| Facts | A random "Did you know?" planet fact after each game, never about the answer |
+| Look and feel | Four hand-drawn scenes plus 48 credited Unsplash photos, never matching the word's theme |
+| Practice | Unlimited practice words, each with a fresh scene and photo |
+| Sharing | Copy result with emoji grid, the fact (answer blanked) and a play link |
+| Stats | Games played, win rate, streaks and guess distribution, stored on the device |
+
+Not yet in the game: an install-to-home-screen app, offline play, a colour-blind tile option, a dark theme, link previews for shared results, anything about taking action, and any way to know how many people play.
+
+## Now: launch-ready by 1 January 2027
+
+The aim for the next two weeks is a game that's ready to share widely on New Year's Day, when the word cycle starts over.
+
+- [ ] **Play-test with real families.** Five or so kids of different ages play for a week; note words that are too hard and hints that confuse.
+- [ ] **Accessibility pass.** Colour-blind tile option (blue and orange), screen-reader labels on tiles, keyboard play, readable text sizes.
+- [ ] **Phone polish.** Check small screens, iPad and landscape; fix any overlap with the photo credit or keyboard.
+- [ ] **Link previews.** A title, description and picture so a shared link looks inviting in Messages, WhatsApp and email.
+- [ ] **Home-screen app and offline play.** A web app manifest, icon and offline cache, so families can tap an icon and play on a car trip.
+- [ ] **Word list check.** Read all 366 facts for accuracy and tone, and confirm December and January words are easy enough for new players.
+
+## Next: January to March 2027, from joy to action
+
+This phase adds the "invite action" half of the goal, keeping every action small, free and doable by a child with a grown-up.
+
+- [ ] **Today's tiny action.** After the puzzle, one doable idea linked to the day's theme, such as "Turn off a light you're not using" or "Spot three birds today". Tap "I did it!" to mark it.
+- [ ] **Earth Helper badges.** Gentle rewards stored on the device for streaks and actions: Seedling, Sapling, Old Oak, and so on.
+- [ ] **Leaf garden.** A small picture that grows a leaf or flower for each day played and each action done, visible in stats.
+- [ ] **Family mode.** An "easy" setting for younger kids that shows the first letter at the start and allows extra guesses.
+- [ ] **Theme weeks.** Group words so that, say, Ocean Week or Pollinator Week lands around matching dates (World Wildlife Day 3 March, International Day of Forests 21 March).
+- [ ] **Grown-up corner.** A short page for parents and teachers on how to talk about climate hopefully, with links to trusted kid-friendly sources.
+
+## Later: April 2027 and beyond
+
+Bigger ideas worth doing once the game has steady players, with Earth Day on 22 April 2027 as the natural moment for a wider push.
+
+- [ ] **Earth Day event.** A special puzzle set or a week of bonus words, and a shareable "I played Earthword for Earth Day" card.
+- [ ] **Classroom edition.** A teacher page with the week's words, hints as discussion prompts, and a printable worksheet.
+- [ ] **More languages.** Spanish first, with its own five-letter word list and facts written for kids, not translated word by word.
+- [ ] **Six-letter and four-letter modes.** Shorter words for little ones, longer ones for confident readers.
+- [ ] **Community word ideas.** A simple form where families suggest words and facts for next year's list.
+- [ ] **A second year of words.** A fresh 366 for 2028, so returning players get new puzzles.
+- [ ] **Partner links.** Optional "learn more" links to a few trusted nature and climate charities for kids, chosen by Scott.
+
+## How we measure success
+
+Success is families coming back and saying it made them smile or do something kind for the planet. Because the game collects no personal data, measures stay light.
+
+| Measure | Target by Earth Day 2027 | How we'd know |
+| --- | --- | --- |
+| Daily players | 100 a day | A privacy-friendly, cookie-free visit counter (only if Scott agrees) |
+| Families who come back | Half of play-testers still playing after two weeks | Ask the play-test families |
+| Tiny actions done | Players tap "I did it!" on a third of days | Counted on each device; shared only if someone chooses to tell us |
+| Joy | Kids ask to play it | Feedback from families and teachers |
+
+## Open questions
+
+- Is a cookie-free visit counter acceptable, or should the game stay fully count-free?
+- Who are the first play-test families and classrooms?
+- Should the game keep the name Earthword, and does it need its own web address?
+- Which nature or climate charities, if any, would Scott be happy to link to?
+- Is Spanish the right first extra language?
