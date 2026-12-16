@@ -1,0 +1,52 @@
+# Earthword brand guide
+
+![Earthword logo](logo.png)
+
+Notion is the master copy of this file. The logo mixes the game's chunky letter tiles with a real view of Earth from space: EARTH on the top row, WORD below, and the O is our planet.
+
+## The logo family
+
+| File | What it is | Use it for |
+| --- | --- | --- |
+| `logo.svg` / `logo.png` | The full logo: EARTH over W🌍RD on tiles | README and docs, the How to play screen, posters, slides |
+| `mark.svg` / `mark.png` | The Earth tile on its own | The game header, avatars, anywhere smaller than about 160 px wide |
+| `mark-small.svg` | The Earth tile with simpler, bolder clouds | Sizes of 32 px and under |
+| `app-icon.svg` / `app-icon-1024.png` | The Earth on a full-bleed green square | Home-screen and app-store icons (the system rounds the corners) |
+| `banner.svg` / `banner.png` | The logo on a deep-space background, 1200 × 630 | Link previews and social posts |
+
+The website uses copies of these at the repo root: `icon.svg` (tab icon), `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `og.png` (link preview) and `manifest.webmanifest`.
+
+## Colours
+
+| Name | Tile face | Tile lip | Meaning in the logo |
+| --- | --- | --- | --- |
+| Leaf green | `#55A05A` | `#3F7F45` | A right letter in the right spot |
+| Pebble grey | `#878D86` | `#6C726B` | A letter not in the word |
+| Sun gold | `#E6B021` | `#B98A12` | A right letter in another spot |
+| Sky blue | `#2B5F99` | `#1B406C` | The tile behind Earth |
+
+The Earth uses deep ocean blues (`#4F8FC4` to `#0A1F44`), a sunlit red-gold continent (`#D9A56E` to `#9C5F35`), soft white cloud and a pale blue rim of atmosphere (`#D8F0FF`). Behind the logo, a deep space blue (`#1A3360` to `#050A14`) works best. Inside the game, tiles use the game's own slightly brighter green (`#3B9A4F`), which is fine.
+
+## Type
+
+Letters are Fredoka Bold, white, centred on each tile. In the SVG files the letters are already turned into shapes, so they look right even where Fredoka isn't installed. For words set next to the logo, use Fredoka (headings) and Nunito (body text), both free from Google Fonts.
+
+## Using it well
+
+- **Keep the tile colours in this order:** grey, green, green, grey, green on top; green, Earth, gold, green below. It reads like a game in progress.
+- **Give it room.** Leave clear space around the logo of at least half a tile on every side.
+- **Mind the size.** Use the full logo at 160 px wide or more. Below that, use the Earth tile on its own.
+- **Light or dark both work.** The tiles carry their own colour, so the logo sits happily on white, on the game's scenes or on deep space blue. Avoid busy photos right behind it.
+- **Don't** stretch it, recolour the tiles, swap the order, put Earth in a different tile, add outlines or drop shadows, or set "Earthword" in another font beside it.
+- **Do** keep it joyful and hopeful, like the game.
+
+## Rebuilding the files
+
+Every file comes from one script, so a change to the design happens in one place.
+
+1. Get Fredoka Bold (`Fredoka-Bold.ttf`, free from Google Fonts) and run `pip install fonttools`.
+2. From the repo root, run `python3 brand/build.py path/to/Fredoka-Bold.ttf`. This writes the SVGs in `brand/` and the site's `icon.svg`.
+3. Run `sh brand/render.sh` to turn the SVGs into PNGs with headless Chrome. It then tells you which site icons to resize from `app-icon-1024.png`.
+4. The game's header and How to play logo are inline SVG inside `index.html` (look for `class="globe"` and `class="logo"`). If the design changes, paste the new SVG in there too.
+
+Fredoka is by Milena Brandão and Hafontia, used under the SIL Open Font License.

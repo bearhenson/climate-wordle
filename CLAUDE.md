@@ -1,6 +1,6 @@
 # Earthword (climate-wordle): notes for Claude
 
-A daily five-letter climate and nature word game for kids and families. Everything is in one self-contained `index.html` (plain HTML, CSS and JavaScript, no frameworks or build step), published on GitHub Pages from `main`. The README describes every feature; keep it current when a feature changes.
+A daily five-letter climate and nature word game for kids and families. The game is in one self-contained `index.html` (plain HTML, CSS and JavaScript, no frameworks or build step), with its logo and icon files beside it, published on GitHub Pages from `main`. The README describes every feature; keep it current when a feature changes.
 
 ## Docs live in Notion
 
@@ -11,6 +11,10 @@ Notion is the master copy of every Markdown file in this project: README, `CLAUD
 - **Changed Markdown file:** update its Notion page before you commit, then commit the file with the work. Never commit a doc change that isn't in Notion.
 - If Notion can't be reached, tell Scott and leave the doc uncommitted until it's in Notion.
 - On Scott's Mac, `~/Projects/.notion-sync/SYNC.md` has the steps and a helper that does them. In a cloud session, use the Notion connector.
+
+## Logo and brand
+
+The Earthword logo (EARTH over WORD on game tiles, with Earth as the O) and its rules are in `brand/BRAND.md`. Use the files in `brand/` rather than redrawing the logo, and change the design only in `brand/build.py`, then rebuild every file as BRAND.md explains.
 
 ## Hosting
 

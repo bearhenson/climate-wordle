@@ -1,5 +1,7 @@
 # Earthword
 
+![Earthword logo](brand/logo.png)
+
 A daily five-letter climate and nature word game for kids and families, made to spark joy and invite action to protect our common home.
 
 **Play it here:** https://bearhenson.github.io/climate-wordle/
@@ -26,7 +28,7 @@ Guess the word in six tries. After each guess the tiles change colour:
 
 ## How it's built
 
-The whole game is in one self-contained `index.html`: plain HTML, CSS and JavaScript, with no frameworks or build step. Beside it sit the logo files: `icon.svg` (tab icon), `apple-touch-icon.png`, `icon-192.png` and `icon-512.png` (home-screen icons), `manifest.webmanifest` (app name and icons) and `og.png` (link preview). Open it in a browser to play. Each word in the list holds a fact and its three hints. The facts are shared out at random, so the one you see at the end belongs to a different word.
+The whole game is in one self-contained `index.html`: plain HTML, CSS and JavaScript, with no frameworks or build step. Beside it sit the logo files: `icon.svg` (tab icon), `apple-touch-icon.png`, `icon-192.png` and `icon-512.png` (home-screen icons), `manifest.webmanifest` (app name and icons) and `og.png` (link preview). The master logo files and how to use them are in [`brand/`](brand/BRAND.md). Open it in a browser to play. Each word in the list holds a fact and its three hints. The facts are shared out at random, so the one you see at the end belongs to a different word.
 
 The daily photos are the one thing that comes from outside the file. The game keeps a short list of Unsplash photo IDs with each photographer's name, loads the chosen photo straight from Unsplash at a size that fits your screen, and credits it the way Unsplash asks. No API key is needed.
 

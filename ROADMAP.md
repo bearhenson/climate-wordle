@@ -1,5 +1,7 @@
 # Earthword roadmap
 
+![Earthword logo](brand/logo.png)
+
 As of 16 December 2026. Notion is the master copy of this file.
 
 ## Vision and principles
@@ -27,7 +29,7 @@ Earthword is live at [bearhenson.github.io/climate-wordle](https://bearhenson.gi
 | Sharing | Copy result with emoji grid, the fact (answer blanked) and a play link |
 | Stats | Games played, win rate, streaks and guess distribution, stored on the device |
 
-Not yet in the game: an install-to-home-screen app, offline play, a colour-blind tile option, a dark theme, link previews for shared results, anything about taking action, and any way to know how many people play.
+Not yet in the game: offline play, a colour-blind tile option, a dark theme, anything about taking action, and any way to know how many people play.
 
 ## Now: launch-ready by 1 January 2027
 
@@ -36,8 +38,8 @@ The aim for the next two weeks is a game that's ready to share widely on New Yea
 - [ ] **Play-test with real families.** Five or so kids of different ages play for a week; note words that are too hard and hints that confuse.
 - [ ] **Accessibility pass.** Colour-blind tile option (blue and orange), screen-reader labels on tiles, keyboard play, readable text sizes.
 - [ ] **Phone polish.** Check small screens, iPad and landscape; fix any overlap with the photo credit or keyboard.
-- [ ] **Link previews.** A title, description and picture so a shared link looks inviting in Messages, WhatsApp and email.
-- [ ] **Home-screen app and offline play.** A web app manifest, icon and offline cache, so families can tap an icon and play on a car trip.
+- [x] **Link previews.** A title, description and picture so a shared link looks inviting in Messages, WhatsApp and email. Done 16 December 2026 with the new logo.
+- [ ] **Home-screen app and offline play.** A web app manifest, icon and offline cache, so families can tap an icon and play on a car trip. The manifest and Earthword icons are done (16 December 2026); offline play is still to do.
 - [ ] **Word list check.** Read all 366 facts for accuracy and tone, and confirm December and January words are easy enough for new players.
 
 ## Next: January to March 2027, from joy to action
