@@ -22,10 +22,11 @@ Guess the word in six tries. After each guess the tiles change colour:
 - **Share your result.** "Copy result" copies your emoji grid along with the day's fact and a link to play the game. Just in case, the answer word is blanked out so you don't spoil the puzzle for friends.
 - **Stats and streaks.** The game tracks games played, win rate, current and best streak, and how many guesses each win took.
 - **Practice words.** After the daily puzzle, you can play extra rounds with random words.
+- **Add it to your home screen.** The Earthword logo spells EARTH and WORD on game tiles, with a real-looking Earth as the O. The Earth tile is the browser tab icon and the app icon when you add the game to a phone, tablet or Mac home screen or Dock, and the full logo shows when you share the link.
 
 ## How it's built
 
-Everything is in one self-contained `index.html`: plain HTML, CSS and JavaScript, with no frameworks or build step. Open it in a browser to play. Each word in the list holds a fact and its three hints. The facts are shared out at random, so the one you see at the end belongs to a different word.
+The whole game is in one self-contained `index.html`: plain HTML, CSS and JavaScript, with no frameworks or build step. Beside it sit the logo files: `icon.svg` (tab icon), `apple-touch-icon.png`, `icon-192.png` and `icon-512.png` (home-screen icons), `manifest.webmanifest` (app name and icons) and `og.png` (link preview). Open it in a browser to play. Each word in the list holds a fact and its three hints. The facts are shared out at random, so the one you see at the end belongs to a different word.
 
 The daily photos are the one thing that comes from outside the file. The game keeps a short list of Unsplash photo IDs with each photographer's name, loads the chosen photo straight from Unsplash at a size that fits your screen, and credits it the way Unsplash asks. No API key is needed.
 
