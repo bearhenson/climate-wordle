@@ -29,8 +29,10 @@ Everything is in one self-contained `index.html`: plain HTML, CSS and JavaScript
 
 The daily photos are the one thing that comes from outside the file. The game keeps a short list of Unsplash photo IDs with each photographer's name, loads the chosen photo straight from Unsplash at a size that fits your screen, and credits it the way Unsplash asks. No API key is needed.
 
-## Photo credits
+## Photo credits (and credits in general)
 
 Background photos are by the photographers credited in the game, used under the [Unsplash License](https://unsplash.com/license). Thank you to everyone who shares their photos of our beautiful planet for free.
 
 This is Scott's first Claude project which seemed appropriate for a "Hello World" equivalent. :)
+
+***Scott is also testing Notion integration for all Markdown files so hoping that this sentence (which was typed in Notion) will get picked up and sync’d with his Mac and GitHub.*** 😂

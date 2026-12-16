@@ -3,7 +3,9 @@
 A daily five-letter climate and nature word game for kids and families. Everything is in one self-contained `index.html` (plain HTML, CSS and JavaScript, no frameworks or build step), published on GitHub Pages from `main`. The README describes every feature; keep it current when a feature changes.
 
 ## Docs live in Notion
-Notion is the master copy of every Markdown file in this project: README, CLAUDE.md, ROADMAP, `docs/` and any other `.md` file. Scott reads and edits them in his **Claude Projects › Project Docs** database in Notion (data source `collection://438f3e50-5ea3-81b5-bf59-000bbbfe8aa9`): one page per file, with **Project** set to **climate-wordle** and **Path** set to the file's path in this repo.
+
+Notion is the master copy of every Markdown file in this project: README, `CLAUDE.md`, ROADMAP, `docs/` and any other `.md` file. Scott reads and edits them in his **Claude Projects › Project Docs** database in Notion (data source `collection://438f3e50-5ea3-81b5-bf59-000bbbfe8aa9`): one page per file, with **Project** set to **climate-wordle** and **Path** set to the file's path in this repo.
+
 - **Start of a session that changes this project:** bring in Scott's Notion edits first. Query Project Docs for this project and update any file whose page changed since the file's last commit.
 - **New Markdown file** (a ROADMAP, a plan, notes, anything `.md`): create its Project Docs page first, then write the file to match it. A new `.md` file isn't done until its page exists, and it's never committed without one.
 - **Changed Markdown file:** update its Notion page before you commit, then commit the file with the work. Never commit a doc change that isn't in Notion.
@@ -11,9 +13,11 @@ Notion is the master copy of every Markdown file in this project: README, CLAUDE
 - On Scott's Mac, `~/Projects/.notion-sync/SYNC.md` has the steps and a helper that does them. In a cloud session, use the Notion connector.
 
 ## Hosting
+
 **This project:** Tier 0: GitHub Pages from `main`.
 
 Scott's hosting strategy applies (Notion: Project Docs › Notion Claude Projects › `docs/HOSTING.md`). When this project needs something its host can't do, pick the lowest tier that works:
+
 1. Everything happens in the browser: GitHub Pages (Tier 0).
 2. API data that needs a key: fetch it ahead of time with a scheduled GitHub Action (Tier 1).
 3. A key, shared data or live play at the moment someone uses it: add a Cloudflare Worker (Tier 2).
