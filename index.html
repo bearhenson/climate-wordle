@@ -657,12 +657,17 @@ const won=()=>g.guesses.includes(ans()),over=()=>won()||g.guesses.length>=6;
 /* The scene and photo must not hint at the word: skip any scene whose theme shows up in the word's fact or hints, then pick from the rest by date alone. */
 const THEME={forest:/forest|tree|wood|leaf|leaves/i,ocean:/ocean|sea|beach|coast|shore|wave|reef|tide|tidal/i,mountains:/mountain|lake|glacier|valley|peak|snow|fjord/i,aurora:/aurora|night|star|polar|arctic|sky/i};
 const wordText=i=>[W[i][0],W[i][1],...W[i][2]].join(' ');
-const okSC=SC.filter(x=>!THEME[x.k].test(wordText(daily))),pool=okSC.length?okSC:SC;
-const sc=pool[mod(day*7+3,pool.length)];
+/* Practice words get a fresh scene and photo too, still never one that matches the practice word. */
+let sc,curPhoto='';
+const showScene=(idx,practice)=>{const ok=SC.filter(x=>!THEME[x.k].test(wordText(idx))),pool=ok.length?ok:SC;
+if(practice){const fresh=pool.filter(x=>x!==sc),p=fresh.length?fresh:pool;sc=p[Math.floor(Math.random()*p.length)]}else sc=pool[mod(day*7+3,pool.length)];
 $('#scene').innerHTML=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">${sc.f()}</svg>`;
 document.body.style.background=sc.bg;
-{const list=PHOTOS[sc.k]||[];if(list.length){const [id,name,user]=list[mod(day*5+Math.floor(day/list.length),list.length)],w=Math.min(2400,Math.round(Math.max(screen.width,screen.height)*(devicePixelRatio||1)/400)*400||1600),url=`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`,img=new Image(),utm='utm_source=earthword&utm_medium=referral';
-img.onload=()=>{$('#photo').style.backgroundImage=`url("${url}")`;$('#photo').classList.add('on');const c=$('#credit');c.innerHTML=`Photo by <a href="https://unsplash.com/@${user}?${utm}" target="_blank" rel="noopener">${name.replace(/[<>&"]/g,'')}</a> on <a href="https://unsplash.com/s/photos/nature?license=free&${utm}" target="_blank" rel="noopener">Unsplash</a>`;c.hidden=false};img.src=url}}
+const list=PHOTOS[sc.k]||[],ph=$('#photo'),c=$('#credit');ph.classList.remove('on');c.hidden=true;if(!list.length)return;
+let k=practice?Math.floor(Math.random()*list.length):mod(day*5+Math.floor(day/list.length),list.length);if(practice&&list.length>1&&list[k][0]===curPhoto)k=mod(k+1,list.length);
+const [id,name,user]=list[k],w=Math.min(2400,Math.round(Math.max(screen.width,screen.height)*(devicePixelRatio||1)/400)*400||1600),url=`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`,img=new Image(),utm='utm_source=earthword&utm_medium=referral';curPhoto=id;
+img.onload=()=>{if(curPhoto!==id)return;ph.style.backgroundImage=`url("${url}")`;ph.classList.add('on');c.innerHTML=`Photo by <a href="https://unsplash.com/@${user}?${utm}" target="_blank" rel="noopener">${name.replace(/[<>&"]/g,'')}</a> on <a href="https://unsplash.com/s/photos/nature?license=free&${utm}" target="_blank" rel="noopener">Unsplash</a>`;c.hidden=false};img.src=url};
+showScene(daily,false);
 $('#board').innerHTML=Array.from({length:6},()=>`<div class="row" role="row">${'<div class="tile" role="gridcell"></div>'.repeat(5)}</div>`).join('');
 const rows=[...document.querySelectorAll('.row')];
 const KR=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'];
@@ -729,10 +734,10 @@ const PLAY_URL=/^https?:$/.test(location.protocol)?location.origin+location.path
 /* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
 const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
 $('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
-$('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));closeAll();paint();toast('Practice round: new word!')});
+$('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));showScene(i,true);closeAll();paint();toast('Practice round: new word!')});
 
 const start=data=>{
- if(data&&data.g&&typeof data.g.idx==='number')g=data.g;
+ if(data&&data.g&&typeof data.g.idx==='number'){g=data.g;if(g.practice)showScene(g.idx,true)}
  else g={idx:daily,practice:false,guesses:st.day===day&&Array.isArray(st.guesses)?st.guesses.slice(0,6):[],cur:''};
  paint();
  if(!st.seen){st.seen=1;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}open('#helpOver')}
