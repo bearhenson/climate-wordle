@@ -17,7 +17,7 @@ Earthword is a free daily word game that leaves kids and families a little happi
 
 ## Where the game is today
 
-Earthword is live at [bearhenson.github.io/climate-wordle](https://bearhenson.github.io/climate-wordle/) with a full year of words and most of the core game done.
+Earthword is live at [bearhenson.github.io/earthword](https://bearhenson.github.io/earthword/) with a full year of words and most of the core game done.
 
 | Area | What's shipped |
 | --- | --- |

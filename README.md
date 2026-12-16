@@ -4,7 +4,7 @@
 
 A daily five-letter climate and nature word game for kids and families, made to spark joy and invite action to protect our common home.
 
-**Play it here:** https://bearhenson.github.io/climate-wordle/
+**Play it here:** https://bearhenson.github.io/earthword/
 
 ## How to play
 

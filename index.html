@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="Earthword">
 <meta property="og:title" content="Earthword">
 <meta property="og:description" content="A daily climate and nature word game for kids and families.">
-<meta property="og:image" content="https://bearhenson.github.io/climate-wordle/og.png">
-<meta property="og:url" content="https://bearhenson.github.io/climate-wordle/">
+<meta property="og:image" content="https://bearhenson.github.io/earthword/og.png">
+<meta property="og:url" content="https://bearhenson.github.io/earthword/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -743,7 +743,7 @@ $('#helpBtn').addEventListener('click',()=>open('#helpOver'));
 $('#doneBtn').addEventListener('click',showEnd);
 $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the puzzle to see your results'));
 /* Link friends can tap to play: this page's own address when it's on the web, else the live site. */
-const PLAY_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/climate-wordle/';
+const PLAY_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/';
 /* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
 const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
 $('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
