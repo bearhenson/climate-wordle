@@ -19,8 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#c3cfc0,#4a5a52);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--ok:#3b9a4f;--near:#e6b021;--no:light-dark(#858d87,#59625c);--accent:#0f7a8a}
+:root{color-scheme:light dark;--brand:#3b9a4f;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#c3cfc0,#4a5a52);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--ok:#3b9a4f;--near:#e6b021;--no:light-dark(#858d87,#59625c);--accent:#0f7a8a}
+/* Colour-blind tiles: orange for the right spot, blue for another spot. */
+:root[data-cb]{--ok:#d4661c;--near:#2f7fc1;--nearInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -30,21 +33,21 @@ body{background:#9fd3e8;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-ser
 #photo{position:fixed;inset:0;z-index:0;background:center/cover no-repeat;opacity:0;transition:opacity .8s}
 #photo.on{opacity:1}
 #photo::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%,rgba(0,0,0,.35))}
-#credit{margin:0;font-size:12px;line-height:1.3;color:#fff;background:rgba(0,0,0,.5);padding:3px 12px;border-radius:999px;text-align:center}
+#credit{margin:0;font-size:13px;line-height:1.3;color:#fff;background:rgba(0,0,0,.5);padding:3px 12px;border-radius:999px;text-align:center}
 #credit[hidden]{display:none}
 #credit a{color:#fff;text-decoration:underline}
 #photoNav{display:flex;align-items:center;gap:8px;max-width:100%}
 .pnav{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font:700 20px/1 Fredoka,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
 .pnav[hidden]{display:none}
 .pnav:disabled{opacity:.35;cursor:default}
-#photoCount{font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:999px;flex:none}
+#photoCount{font-size:13px;color:#fff;background:rgba(0,0,0,.5);padding:3px 9px;border-radius:999px;flex:none}
 #photoCount[hidden]{display:none}
-.icon.on{background:var(--ok);color:#fff}
+.icon.on{background:var(--brand);color:#fff}
 .sounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
 .snd{min-height:48px;border:2px solid transparent;border-radius:14px;background:var(--key);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer;text-align:left;padding:8px 12px}
-.snd[aria-pressed=true]{border-color:var(--ok);background:light-dark(#dff0da,#1f3a2a)}
+.snd[aria-pressed=true]{border-color:var(--brand);background:light-dark(#dff0da,#1f3a2a)}
 .vol{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700}
-.vol input{flex:1;accent-color:var(--ok)}
+.vol input{flex:1;accent-color:var(--brand)}
 .vol.off{opacity:.4}
 #soundNote{color:#b4442c;font-weight:700}
 #soundNote[hidden]{display:none}
@@ -54,18 +57,22 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .globe{width:38px;height:38px;flex:none}
 .logo{display:block;width:min(calc(100% - 110px),300px);height:auto;margin:4px auto 10px}
 h1{font:700 clamp(22px,5.5vw,30px)/1.05 Fredoka,Nunito,sans-serif;margin:0}
-#sub{font-size:13px;color:var(--soft);line-height:1.2;margin:0}
+#sub{font-size:14px;color:var(--soft);line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip>div{min-width:0}
+@media (max-width:430px){.scn{display:block;overflow:hidden;text-overflow:ellipsis}.scn>span{display:none}}
 .btns{display:flex;gap:8px}
 .icon{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font:700 19px Fredoka,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center}
 .icon svg{width:22px;height:22px}
 main{touch-action:pan-y;flex:1;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;min-height:0;padding:6px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 .card{background:var(--panel);border-radius:28px;padding:clamp(12px,3vw,22px);box-shadow:0 18px 50px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);width:min(100%,500px)}
-#board{--t:min(60px,calc((100vw - 84px)/5.4),calc((100dvh - 375px)/6.6));display:grid;gap:6px}
+.side{display:contents}
+/* The tile size (--t) is worked out in fit() from the space the screen really has; this is only the starting guess. */
+#board{--t:min(60px,calc((100vw - 84px)/5.4));display:grid;gap:6px;flex:none}
 .row{display:grid;grid-template-columns:repeat(5,var(--t));grid-auto-rows:var(--t);gap:6px}
 .tile{border:2px solid var(--line);border-radius:30% 30% 34% 34%/34% 34% 30% 30%;display:grid;place-items:center;font:700 calc(var(--t)*.52)/1 Fredoka,sans-serif;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05))}
 .tile.full{border-color:var(--soft);animation:pop .12s}
 .tile.ok,.tile.near,.tile.no{border-color:transparent;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
-.tile.ok{background:var(--ok)}.tile.near{background:var(--near);color:#2a2104}.tile.no{background:var(--no)}
+.tile.ok{background:var(--ok)}.tile.near{background:var(--near);color:var(--nearInk)}.tile.no{background:var(--no)}
 .tile.flip{animation:flip .5s ease both}
 .row.shake{animation:shake .4s}
 .row.win .tile{animation:hop .45s ease both}
@@ -74,8 +81,9 @@ main{touch-action:pan-y;flex:1;display:flex;flex-direction:column;gap:8px;align-
 .k{flex:1 1 0;max-width:44px;height:clamp(46px,7vh,56px);border:0;border-radius:10px;background:var(--key);color:var(--ink);font:600 19px Fredoka,sans-serif;cursor:pointer;padding:0;touch-action:manipulation}
 .k:hover{background:var(--keyh)}
 .k.wide{max-width:70px;flex:1.6 1 0;font-size:15px}
-.k.ok{background:var(--ok);color:#fff}.k.near{background:var(--near);color:#2a2104}.k.no{background:var(--no);color:#fff}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.k.ok{background:var(--ok);color:#fff}.k.near{background:var(--near);color:var(--nearInk)}.k.no{background:var(--no);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--solid);font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1}
 .over{position:fixed;inset:0;z-index:8;background:rgba(4,14,10,.5);display:none;place-items:center;padding:16px}
@@ -93,16 +101,16 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @container (max-width:370px){.wiki{padding:0}.wiki .t{display:none}}
 .wiki:hover{background:var(--keyh)}
 .fact{background:light-dark(#e8f3e4,#1c2c24);border-radius:18px;padding:14px 16px;margin:4px 0 18px}
-.fact b{display:block;font:600 16px Fredoka,sans-serif;color:var(--ok);margin-bottom:2px}
+.fact b{display:block;font:600 16px Fredoka,sans-serif;color:var(--brandInk);margin-bottom:2px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;margin-bottom:14px}
 .stats b{display:block;font:700 30px/1.1 Fredoka,sans-serif}
-.stats span{font-size:13px;color:var(--soft)}
+.stats span{font-size:14px;color:var(--soft)}
 .dist{display:grid;gap:4px;margin-bottom:18px}
 .bar{display:grid;grid-template-columns:16px 1fr;gap:8px;align-items:center;font:600 14px Fredoka,sans-serif}
 .bar i{display:block;background:var(--no);color:#fff;font-style:normal;text-align:right;padding:1px 8px;border-radius:6px;min-width:26px}
 .bar i.me{background:var(--ok)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
-.btn{flex:1 1 150px;min-height:48px;border:0;border-radius:14px;font:600 17px Fredoka,sans-serif;cursor:pointer;background:var(--ok);color:#fff}
+.btn{flex:1 1 150px;min-height:48px;border:0;border-radius:14px;font:600 17px Fredoka,sans-serif;cursor:pointer;background:var(--brand);color:#fff}
 .btn.alt{background:var(--key);color:var(--ink)}
 .ex{display:flex;align-items:center;gap:12px;margin:10px 0}
 .ex .mini{margin:0;flex:none}
@@ -114,7 +122,6 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #doneFact{width:100%;margin:0;animation:pop .4s ease}
 #hint{width:100%;margin:0;padding:10px 14px;font-size:15px;line-height:1.35;animation:pop .4s ease}
 #hint[hidden]{display:none}
-.card:has(#hint:not([hidden])) #board{--t:min(60px,calc((100vw - 84px)/5.4),calc((100dvh - 455px)/6.6))}
 #hint b{font-size:14px}
 #doneFact[hidden],#keys[hidden]{display:none}
 #doneFact .btn{margin-top:12px;width:100%}
@@ -130,6 +137,35 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @keyframes glow{from{opacity:.35}to{opacity:.85}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-height:640px){.k{height:44px}#board{gap:5px}.row{gap:5px}}
+@media (max-height:580px){.k{height:40px}.kr{gap:4px}#keys{gap:6px}}
+/* Narrow phones: smaller header buttons so the title still fits. */
+@media (max-width:400px){header{gap:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.btns{gap:5px}.icon{width:40px;height:40px}.chip{padding-right:12px;gap:7px}.globe{width:32px;height:32px}h1{font-size:21px}}
+/* Phones on their side: board on the left, hint and keyboard on the right. */
+@media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}.chip{padding-top:3px;padding-bottom:3px}.card{flex-direction:row;width:min(100%,880px);padding:12px 16px;gap:18px;border-radius:22px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px}main{gap:4px;padding-top:2px}}
+/* Tablets such as iPad: a bigger board and keys. */
+@media (min-width:700px) and (min-height:900px){.card{width:min(100%,580px);gap:20px}.k{max-width:54px;height:62px;font-size:22px}.k.wide{max-width:86px;font-size:17px}.kr{gap:6px}#keys{gap:8px}#hint{font-size:17px}}
+/* Settings */
+.opts{display:grid;gap:10px;margin:14px 0 18px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;border:2px solid transparent;border-radius:16px;background:var(--key);color:var(--ink);font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
+.opt b{display:block;font:600 17px Fredoka,sans-serif}
+.opt small{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+.opt .sw{flex:none;margin-left:auto;width:48px;height:28px;border-radius:999px;background:var(--no);position:relative;transition:background .2s}
+.opt .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.opt[aria-checked=true]{border-color:var(--brand)}
+.opt[aria-checked=true] .sw{background:var(--brand)}
+.opt[aria-checked=true] .sw::after{transform:translateX(20px)}
+.cbdemo{display:flex;gap:4px;flex:none}
+.cbdemo .tile{width:26px;height:26px;font-size:14px;border-width:0}
+@media (max-width:400px){.opt>span:first-child{display:none}.ex{flex-direction:column;align-items:flex-start;gap:4px}}
+/* Bigger text: everything you read gets larger; the board and keys keep fitting the screen. */
+:root[data-big] body{font-size:19px}
+:root[data-big] #hint{font-size:18px}:root[data-big] #hint b,:root[data-big] .fact b{font-size:18px}
+:root[data-big] .sheet p,:root[data-big] .perks,:root[data-big] .ex span,:root[data-big] .fact{font-size:19px}
+:root[data-big] .k{font-size:22px}:root[data-big] .k.wide{font-size:17px}
+:root[data-big] #sub{font-size:16px}:root[data-big] #credit,:root[data-big] #photoCount{font-size:15px}
+:root[data-big] .stats span,:root[data-big] .small,:root[data-big] .opt small{font-size:16px}
+:root[data-big] .btn,:root[data-big] .snd,:root[data-big] .opt b{font-size:19px}
+:root[data-big] #toast{font-size:19px}
 </style>
 </head>
 <body>
@@ -143,19 +179,23 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <div class="btns">
     <button class="icon" id="soundBtn" aria-label="Calm sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12.5a3 3 0 1 1-2-2.83V7.1l-8 1.7z" fill="currentColor"/></svg></button>
     <button class="icon" id="helpBtn" aria-label="How to play">?</button>
+    <button class="icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.8a7 7 0 0 1 0 1.9l2 1.8-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6a7 7 0 0 1-1.7-.9l-2.5.9-1.7-2.9 2-1.8a7 7 0 0 1 0-1.9l-2-1.8 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" transform="translate(0 1.5)"/></svg></button>
     <button class="icon" id="statBtn" aria-label="Results and stats"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor"/><rect x="10" y="6" width="4" height="15" rx="1.5" fill="currentColor"/><rect x="17" y="9" width="4" height="12" rx="1.5" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main>
   <div class="card">
-    <div id="board" role="grid" aria-label="Guesses"></div>
-    <div class="fact" id="hint" role="status" aria-live="polite" hidden><b></b><span></span></div>
-    <div id="keys" aria-label="Keyboard"></div>
-    <div class="fact" id="doneFact" role="status" aria-live="polite" hidden><b>Did you know?</b><span></span><button class="btn" id="doneBtn">See results</button></div>
+    <div id="board" role="group" aria-label="Guesses"></div>
+    <div class="side">
+    <div class="fact" id="hint" hidden><b></b><span></span></div>
+    <div id="keys" role="group" aria-label="Keyboard"></div>
+    <div class="fact" id="doneFact" hidden><b>Did you know?</b><span></span><button class="btn" id="doneBtn">See results</button></div>
+    </div>
   </div>
   <div id="photoNav"><button class="pnav" id="prevPhoto" aria-label="Previous picture" hidden>‹</button><p id="credit" hidden></p><span id="photoCount" hidden></span><button class="pnav" id="nextPhoto" aria-label="Next picture" hidden>›</button></div>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="say" class="sr" aria-live="polite"></div>
 <div id="leaves"></div>
 
 <div class="over" id="helpOver" role="dialog" aria-modal="true" aria-labelledby="helpH">
@@ -170,6 +210,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <ul class="perks">
       <li><span aria-hidden="true">🏞️</span><span><b>A new scene every day.</b> Each day brings a new word and a new forest, ocean, mountain or aurora scene, picked so it never gives the word away.</span></li>
       <li><span aria-hidden="true">💡</span><span><b>Fun Earth hints.</b> Missed a guess? You'll get a hint that teaches you something about the word.</span></li>
+      <li><span aria-hidden="true">⚙️</span><span><b>Easy to see.</b> Tap the gear for colour-blind tiles (orange and blue) or bigger text. You can play with a keyboard too.</span></li>
       <li><span aria-hidden="true">🌍</span><span><b>Fun facts.</b> Finish the puzzle to discover a surprise fact about our planet. It's never about the day's word.</span></li>
     </ul>
     <div class="acts"><button class="btn" data-close>Let's play</button></div>
@@ -191,6 +232,20 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     </div>
     <label class="vol" id="volRow"><span aria-hidden="true">🔈</span><input type="range" id="soundVolume" min="0" max="1" step="0.05" aria-label="Volume"><span aria-hidden="true">🔊</span></label>
     <p id="soundNote" hidden></p>
+    <div class="acts"><button class="btn" data-close>Back to the puzzle</button></div>
+  </div>
+</div>
+
+<div class="over" id="setOver" role="dialog" aria-modal="true" aria-labelledby="setH">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="setH">Settings</h2>
+    <p>Make Earthword easier to see. Your choices are saved on this device.</p>
+    <div class="opts">
+      <button class="opt" id="optCb" role="switch" aria-checked="false"><span class="cbdemo" aria-hidden="true"><span class="tile ok">A</span><span class="tile near">B</span></span><span><b>Colour-blind tiles</b><small>Orange for the right spot, blue for another spot.</small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="opt" id="optBig" role="switch" aria-checked="false"><span aria-hidden="true" style="font:700 22px Fredoka,sans-serif;width:56px;text-align:center;flex:none">Aa</span><span><b>Bigger text</b><small>Larger hints, facts and buttons.</small></span><span class="sw" aria-hidden="true"></span></button>
+    </div>
+    <p class="small">You can also play with a keyboard: type letters, press Enter to guess and Backspace to undo.</p>
     <div class="acts"><button class="btn" data-close>Back to the puzzle</button></div>
   </div>
 </div>
@@ -733,17 +788,24 @@ const list=PHOTOS[sc.k]||[];shotAt=-1;if(!list.length)return showPhoto(sc.k,null
 let k=practice?Math.floor(Math.random()*list.length):mod(day*5+Math.floor(day/list.length),list.length);if(practice&&list.length>1&&list[k][0]===curPhoto)k=mod(k+1,list.length);
 showPhoto(sc.k,list[k],true)};
 /* Practice rounds only: step through the remembered photos (swipe, trackpad, arrow keys or the ‹ › buttons). The daily puzzle keeps its own photo. */
+/* The header line under the title: on phones the scene name goes on its own line. */
+const setSub=()=>$('#sub').innerHTML=`${g.practice?'Practice round':'No. '+num}<span class="scn"><span aria-hidden="true"> · </span>${sc.n}</span>`;
 const navUI=()=>{const on=!!(g&&g.practice)&&shots.length>1;['#prevPhoto','#nextPhoto'].forEach(b=>$(b).hidden=!on);$('#photoCount').hidden=!on||shotAt<0;
-if(on){$('#prevPhoto').disabled=shotAt===0;$('#nextPhoto').disabled=shotAt===shots.length-1;$('#photoCount').textContent=`${shotAt+1} / ${shots.length}`}};
+if(on){$('#prevPhoto').disabled=shotAt===0;$('#nextPhoto').disabled=shotAt===shots.length-1;$('#photoCount').textContent=`${shotAt+1} / ${shots.length}`}requestAnimationFrame(()=>fit())};
 const stepPhoto=d=>{if(!g?.practice||shots.length<2)return;const i=shotAt<0?shots.length-1:Math.min(shots.length-1,Math.max(0,shotAt+d));if(i===shotAt)return;
-const x=shots[i],s=SC.find(y=>y.k===x.k),e=PHOTOS[x.k].find(y=>y[0]===x.id);if(!s||!e)return;shotAt=i;drawScene(s);showPhoto(x.k,e,false);$('#sub').textContent='Practice round · '+sc.n};
+const x=shots[i],s=SC.find(y=>y.k===x.k),e=PHOTOS[x.k].find(y=>y[0]===x.id);if(!s||!e)return;shotAt=i;drawScene(s);showPhoto(x.k,e,false);setSub()};
 showScene(daily,false);
-$('#board').innerHTML=Array.from({length:6},()=>`<div class="row" role="row">${'<div class="tile" role="gridcell"></div>'.repeat(5)}</div>`).join('');
+/* Each row has a hidden sentence for screen readers ("Guess 1: CRANE. C, in another spot; ..."); the tiles themselves are hidden from them. */
+$('#board').innerHTML=Array.from({length:6},()=>`<div class="row"><span class="sr"></span>${'<div class="tile" aria-hidden="true"></div>'.repeat(5)}</div>`).join('');
 const rows=[...document.querySelectorAll('.row')];
+const SAY={ok:'in the right spot',near:'in another spot',no:'not in the word'};
+const rowText=(w,a,n)=>`Guess ${n}: ${w}. `+score(w,a).map((s,i)=>`${w[i]}, ${SAY[s]}`).join('; ')+'.';
+let sayT;const say=m=>{const el=$('#say');el.textContent='';clearTimeout(sayT);sayT=setTimeout(()=>el.textContent=m,60)};
 const KR=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'];
 $('#keys').innerHTML=KR.map(r=>`<div class="kr">${[...r].map(c=>c==='+'?'<button class="k wide" data-k="Enter">Enter</button>':c==='-'?'<button class="k wide" data-k="Backspace" aria-label="Delete">⌫</button>':`<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
-const mini=(w,cls)=>[...w].map((c,i)=>`<div class="tile ${cls[i]||''}">${c}</div>`).join('');
-$('#ex1').innerHTML=mini('OCEAN',['ok']);$('#ex2').innerHTML=mini('CORAL',['','','near']);$('#ex3').innerHTML=mini('STING',['no','no','no','no','no']);
+const mini=(w,cls)=>[...w].map((c,i)=>`<div class="tile ${cls[i]||''}" aria-hidden="true">${c}</div>`).join('');
+const ex=(id,w,cls,label)=>{const e=$(id);e.innerHTML=mini(w,cls);e.setAttribute('role','img');e.setAttribute('aria-label',label)};
+ex('#ex1','OCEAN',['ok'],'Example: OCEAN');ex('#ex2','CORAL',['','','near'],'Example: CORAL');ex('#ex3','STING',['no','no','no','no','no'],'Example: STING');
 
 /* After each missed guess, show a hint: three written teaching hints, then the first letter, then the first and last letters. */
 const ALT={GOOSE:['geese'],MOUSE:['mice'],FOXES:['fox'],BOXES:['box'],CACTI:['cactus'],FUNGI:['fungus'],LARVA:['larvae'],LEAFY:['leaves','leaf']};
@@ -755,22 +817,34 @@ const pickFact=(idx,seed)=>{const re=stem(W[idx][0]),mine=themes(wordText(idx));
 const fact=()=>W[g.fact??pickFact(g.idx,slot*53+29)][1];
 const hintFor=n=>{const [a,,h]=W[g.idx];return n<=3?h[n-1]:n===4?`It starts with ${a[0]}.`:`${a[0]} _ _ _ ${a[4]}`};
 const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done)$('#doneFact span').textContent=fact();
-$('#hint').hidden=done||!miss;if(!done&&miss){$('#hint b').textContent=`💡 Hint ${miss} of 5`;$('#hint span').textContent=hintFor(miss)}rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.children].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row'});
+$('#hint').hidden=done||!miss;if(!done&&miss){$('#hint b').textContent=`💡 Hint ${miss} of 5`;$('#hint span').textContent=hintFor(miss)}rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.querySelectorAll('.tile')].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row';
+ r.querySelector('.sr').textContent=w?rowText(w,a,ri+1):cur?`Guess ${ri+1}, typing: ${[...cur].join(' ')}.`:''});
 g.guesses.forEach(w=>score(w,a).forEach((s,i)=>{const p=ks[w[i]];if(s==='ok'||(s==='near'&&p!=='ok')||!p)ks[w[i]]=s}));
-document.querySelectorAll('.k[data-k]').forEach(b=>{const s=ks[b.dataset.k];b.className='k'+(b.dataset.k.length>1?' wide':'')+(s?' '+s:'')});
-$('#sub').textContent=(g.practice?'Practice round':'No. '+num)+' · '+sc.n};
+document.querySelectorAll('.k[data-k]').forEach(b=>{const k=b.dataset.k,s=ks[k];b.className='k'+(k.length>1?' wide':'')+(s?' '+s:'');if(k.length===1)b.setAttribute('aria-label',s?`${k}, ${SAY[s]}`:k)});
+setSub();fit()};
+
+/* Size the tiles to the space this screen really has: a small phone, a phone on its side, an iPad or a desktop window. */
+const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),ms=getComputedStyle(m),cs=getComputedStyle(card),px=v=>parseFloat(v)||0;
+ const gap=px(getComputedStyle(b).rowGap)||6,nav=$('#photoNav'),navH=nav.offsetHeight?nav.offsetHeight+px(ms.rowGap):0;
+ const room=m.clientHeight-px(ms.paddingTop)-px(ms.paddingBottom)-navH,padV=px(cs.paddingTop)+px(cs.paddingBottom),padH=px(cs.paddingLeft)+px(cs.paddingRight);
+ let h,w;if(cs.flexDirection==='row'){h=room-padV;w=card.clientWidth-padH-px(cs.columnGap)-260}else{h=room-(card.offsetHeight-b.offsetHeight);w=card.clientWidth-padH}
+ b.style.setProperty('--t',Math.floor(Math.max(16,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(w-4*gap)/5,(h-5*gap)/6)))+'px')};
+addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
 let tt;const toast=(m,ms=1800)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const leaves=()=>{if(reduce)return;const box=$('#leaves'),cs=['#3b9a4f','#6cc15a','#e6b021','#f08a5d','#2e7d6a'];box.innerHTML=Array.from({length:34},(_,i)=>`<span class="leaf" style="left:${Math.random()*100}%;background:${cs[i%5]};--dx:${(Math.random()-.5)*240}px;animation-duration:${2.6+Math.random()*2}s;animation-delay:${Math.random()*.8}s;transform:rotate(${Math.random()*360}deg)"></span>`).join('');setTimeout(()=>box.innerHTML='',5200)};
 
-const open=id=>{$(id).classList.add('on');$(id).querySelector('.x').focus()};
-const closeAll=()=>document.querySelectorAll('.over').forEach(o=>o.classList.remove('on'));
+/* Pop-ups: focus moves in, the page behind can't be reached with Tab or a screen reader, and focus goes back where it was on close. */
+let opener=null;
+const open=id=>{if(!document.querySelector('.over.on'))opener=document.activeElement;closeAll(true);$(id).classList.add('on');['header','main'].forEach(s=>$(s).inert=true);$(id).querySelector('.x').focus()};
+const closeAll=keep=>{const was=!!document.querySelector('.over.on');document.querySelectorAll('.over').forEach(o=>o.classList.remove('on'));if(keep===true)return;['header','main'].forEach(s=>$(s).inert=false);
+ if(was&&opener&&opener.isConnected&&opener!==document.body&&!opener.closest('.over'))opener.focus();opener=null};
 
 const showEnd=()=>{const a=ans(),w=won(),s=st.stats;
 $('#endH').textContent=w?['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]:'So close!';
-$('#endWord').innerHTML=mini(a,Array(5).fill(w?'ok':'no'));
+$('#endWord').innerHTML=mini(a,Array(5).fill(w?'ok':'no'));$('#endWord').setAttribute('role','img');$('#endWord').setAttribute('aria-label','The word was '+a);
 const wl=$('#endWiki');wl.href=wiki(a);wl.setAttribute('aria-label','Learn about '+a.toLowerCase()+' on Wikipedia (opens in a new tab)');wl.title='Learn about '+a.toLowerCase()+' on Wikipedia';
 $('#endFact span').textContent=fact();
 const pct=s.played?Math.round(s.won/s.played*100):0;
@@ -784,9 +858,10 @@ const record=()=>{if(g.practice||st.last===day)return;const s=st.stats,w=won();s
 const submit=()=>{if(busy||over())return;const w=g.cur,ri=g.guesses.length,r=rows[ri];
 if(w.length<5){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake');toast('Five letters, please');return}
 busy=true;const res=score(w,ans()),D=reduce?0:260;
-[...r.children].forEach((t,i)=>{t.style.animationDelay=i*D/1000+'s';if(!reduce)t.classList.add('flip');setTimeout(()=>{t.classList.remove('full');t.classList.add(res[i])},i*D+D)});
-setTimeout(()=>{g.guesses.push(w);g.cur='';[...r.children].forEach(t=>t.style.animationDelay='');paint();save();busy=false;
- if(won()){record();r.classList.add('win');[...r.children].forEach((t,i)=>t.style.animationDelay=i*.08+'s');leaves();toast(['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]);setTimeout(showEnd,1500)}
+[...r.querySelectorAll('.tile')].forEach((t,i)=>{t.style.animationDelay=i*D/1000+'s';if(!reduce)t.classList.add('flip');setTimeout(()=>{t.classList.remove('full');t.classList.add(res[i])},i*D+D)});
+setTimeout(()=>{g.guesses.push(w);g.cur='';[...r.querySelectorAll('.tile')].forEach(t=>t.style.animationDelay='');paint();save();busy=false;
+ const n=g.guesses.length;say(rowText(w,ans(),n)+(won()?' You got it!':over()?` The word was ${ans()}.`:` Hint ${n} of 5: ${hintFor(n)}`));
+ if(won()){record();r.classList.add('win');[...r.querySelectorAll('.tile')].forEach((t,i)=>t.style.animationDelay=i*.08+'s');leaves();toast(['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]);setTimeout(showEnd,1500)}
  else if(over()){record();toast('The word was '+ans(),2600);setTimeout(showEnd,1400)}},5*D+D+60)};
 
 const press=k=>{if(busy||over()||document.querySelector('.over.on'))return;
@@ -795,8 +870,10 @@ if(k==='Backspace'){g.cur=g.cur.slice(0,-1);paint();return}
 if(/^[A-Z]$/.test(k)&&g.cur.length<5){g.cur+=k;paint()}};
 
 $('#keys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){press(b.dataset.k);b.blur()}});
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return closeAll();if(document.querySelector('.over.on'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(g.practice){e.preventDefault();stepPhoto(e.key==='ArrowLeft'?-1:1)}return}const k=e.key.length===1?e.key.toUpperCase():e.key;if(k==='Enter'||k==='Backspace'||/^[A-Z]$/.test(k)){e.preventDefault();press(k)}});
-document.querySelectorAll('.over').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.classList.remove('on')}));
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return closeAll();if(document.querySelector('.over.on'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){if(g.practice){e.preventDefault();stepPhoto(e.key==='ArrowLeft'?-1:1)}return}const k=e.key.length===1?e.key.toUpperCase():e.key,f=document.activeElement,onCtl=f&&f!==document.body&&f.matches('button,a,input')&&!f.closest('#keys');
+if(k==='Enter'&&onCtl)return;
+if(k==='Enter'||k==='Backspace'||/^[A-Z]$/.test(k)){e.preventDefault();if(onCtl&&k!=='Enter')f.blur();press(k)}});
+document.querySelectorAll('.over').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeAll()}));
 $('#helpBtn').addEventListener('click',()=>open('#helpOver'));
 $('#doneBtn').addEventListener('click',showEnd);
 $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the puzzle to see your results'));
@@ -804,8 +881,16 @@ $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the pu
 const PLAY_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/';
 /* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
 const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
-$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?'🟩':s==='near'?'🟨':'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
+$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?(cb()?'🟧':'🟩'):s==='near'?(cb()?'🟦':'🟨'):'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
 $('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));showScene(i,true);closeAll();paint();toast(shots.length>1?'Practice round! Swipe to change the picture':'Practice round: new word!',2400)});
+
+/* ---------- settings: colour-blind tiles and bigger text, remembered on this device ---------- */
+const root=document.documentElement,cb=()=>'cb' in root.dataset;
+const OPTS={optCb:['cb','earthword-cb'],optBig:['big','earthword-big']};
+const showOpts=()=>Object.entries(OPTS).forEach(([id,[d]])=>$('#'+id).setAttribute('aria-checked',d in root.dataset));
+Object.entries(OPTS).forEach(([id,[d,key]])=>$('#'+id).addEventListener('click',()=>{const on=!(d in root.dataset);if(on)root.dataset[d]='';else delete root.dataset[d];sset(key,on?'1':'0');showOpts();fit()}));
+showOpts();
+$('#setBtn').addEventListener('click',()=>open('#setOver'));
 
 $('#prevPhoto').addEventListener('click',()=>stepPhoto(-1));
 $('#nextPhoto').addEventListener('click',()=>stepPhoto(1));

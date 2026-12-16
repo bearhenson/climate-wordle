@@ -14,6 +14,8 @@ Guess the word in six tries. After each guess the tiles change colour:
 - 🟨 Gold: the letter is in the word, but in another spot.
 - ⬜ Grey: the letter isn't in the word.
 
+With colour-blind tiles turned on, 🟧 orange means the right spot and 🟦 blue means another spot.
+
 ## Features
 
 - **366 daily words.** There's one climate or nature word for every date of the year, including 29 February. Each date gets the same word every year, and leap day is saved for FROGS.
@@ -27,6 +29,8 @@ Guess the word in six tries. After each guess the tiles change colour:
 - **Practice words.** After the daily puzzle, you can play extra rounds with random words.
 - **Swipe back to a photo you liked.** Every photo that loads is remembered on your device. In a practice round, swipe sideways anywhere but the keyboard (or with two fingers on a trackpad), press the arrow keys, or tap the ‹ › buttons beside the credit to step through them, with a counter such as "3 / 5". The daily puzzle always keeps its own photo.
 - **Calm sounds.** The ♪ button plays 🌊 Ocean waves, 🌧️ Gentle rain, 🐦 Birdsong, 🎐 Soft tones or 🎧 Lo-fi beats while you play, the same sounds as Photo Match, with a volume slider. They're made in the browser as they play, so nothing is downloaded. The button turns green while a sound plays, your choice is remembered, and the sound pauses while the game is in the background. Browsers only allow this on a secure page: the https:// address, or http://localhost on your own computer.
+- **Easy for everyone to play.** The ⚙️ Settings button has two switches, both remembered on your device. **Colour-blind tiles** swap green and gold for orange (right spot) and blue (another spot), on the board, the keyboard, the How to play examples and the copied result (🟧🟦⬜). **Bigger text** makes the hints, facts, buttons and keyboard letters larger. Screen readers hear each guess read out ("C, in another spot; R, not in the word") along with the next hint, every row and key says what it shows, and pop-ups keep focus inside them and hand it back when they close. You can play entirely with a keyboard: type letters, Enter to guess, Backspace to undo, Tab to reach the buttons and Escape to close a pop-up.
+- **Fits any screen.** The board works out its tile size from the space the screen really has, so it fills a big phone, still fits above the keyboard and photo credit on a small one, and grows bigger on an iPad. With a phone on its side, the board sits on the left and the hint and keyboard on the right.
 - **Add it to your home screen.** The Earthword logo spells EARTH and WORD on game tiles, with a real-looking Earth as the O. The Earth tile is the browser tab icon and the app icon when you add the game to a phone, tablet or Mac home screen or Dock, and the full logo shows when you share the link.
 
 ## How it's built
