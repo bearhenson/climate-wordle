@@ -21,7 +21,7 @@ Earthword is live at [bearhenson.github.io/earthword](https://bearhenson.github.
 
 | Area | What's shipped |
 | --- | --- |
-| Daily puzzle | 732 five-letter climate and nature words, no repeats for two years, a date never gets the same word as an earlier year, FROGS on 29 February, answers scrambled out of the page source |
+| Daily puzzle | 733 five-letter climate and nature words, no repeats for two years, a date never gets the same word as an earlier year, FROGS on 29 February, EARTH on Earth Day, a dated puzzle number, answers scrambled out of the page source |
 | Hints | Three hand-written teaching hints, then first letter, then first and last letters |
 | Facts | A random "Did you know?" planet fact after each game, never about the answer |
 | Look and feel | Four hand-drawn scenes plus 48 credited Unsplash photos, never matching the word's theme |
@@ -44,7 +44,7 @@ The aim for the next two weeks is a game that's ready to share widely on New Yea
 - [x] **Phone polish.** Check small screens, iPad and landscape; fix any overlap with the photo credit or keyboard. Done 16 December 2026: the board sizes itself to the screen, phones on their side get a side-by-side layout, and iPads get bigger tiles and keys.
 - [x] **Link previews.** A title, description and picture so a shared link looks inviting in Messages, WhatsApp and email. Done 16 December 2026 with the new logo.
 - [ ] **Home-screen app and offline play.** A web app manifest, icon and offline cache, so families can tap an icon and play on a car trip. The manifest and Earthword icons are done (16 December 2026); offline play is still to do.
-- [ ] **Word list check.** Read all 732 facts for accuracy and tone (the 366 new ones for 2027 most of all), and confirm December and January words are easy enough for new players.
+- [ ] **Word list check.** Read all 733 facts for accuracy and tone (the 367 new ones for 2027 most of all), and confirm December and January words are easy enough for new players.
 
 ## Next: January to March 2027, from joy to action
 

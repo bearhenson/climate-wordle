@@ -435,15 +435,19 @@ const now=new Date(),day=Math.round((new Date(now.getFullYear(),now.getMonth(),n
 /* slot: the calendar date, 0 for 1 January to 365 for 31 December, counted in a leap year so 29 February is 59. */
 const slot=Math.round((Date.UTC(2024,now.getMonth(),now.getDate())-Date.UTC(2024,0,1))/864e5);
 /* Which word is today's. 2026 keeps its first schedule: the first 366 words, one per calendar date (mod(slot*17+5,366)).
-   From 2027 every 29 February is FROGS, and the other days walk through all the other words (ROT) in turn, one a day, so no word comes back for two years.
-   ROT starts with the words added for 2027, then the first 366 (FROGS left out) starting at the 148th; the cycle is 731 days long, and because
-   365 and 731 share no factor, from 2027 on a date only gets the same word again after 731 years. Change the list's length and every day from 2027 changes. */
+   From 2027 every 29 February is FROGS and every 22 April (Earth Day) is EARTH. The other days walk through all the other words (ROT) in turn,
+   one a day, so no word comes back for two years. ROT starts with the words added for 2027, then the first 366 (FROGS and EARTH left out)
+   starting at the 51st: 731 words. n counts the days since 1 January 2027, leaving out every 29 February and 22 April, so each year moves
+   364 places along ROT; 364 and 731 share no factor, so a date only gets the same word again after 731 years.
+   Change the list's length and every day from 2027 changes. */
 const daily=(()=>{const y=now.getFullYear();if(y<2027)return mod(slot*17+5,366);
-const frogs=W.findIndex(e=>e[0]==='FROGS');if(slot===59)return frogs;
-const old=[...Array(366).keys()].filter(i=>i!==frogs),ROT=[...Array(W.length-366).keys()].map(i=>i+366).concat(old.slice(147),old.slice(0,147));
+const fixed=w=>W.findIndex(e=>e[0]===w),frogs=fixed('FROGS'),earth=fixed('EARTH');if(slot===59)return frogs;if(slot===112)return earth;
+const old=[...Array(366).keys()].filter(i=>i!==frogs&&i!==earth),ROT=[...Array(W.length-366).keys()].map(i=>i+366).concat(old.slice(50),old.slice(0,50));
 const leap=y=>y%4===0&&(y%100!==0||y%400===0);let n=Math.round((Date.UTC(y,now.getMonth(),now.getDate())-Date.UTC(2027,0,1))/864e5);
-for(let x=2028;x<=y;x++)if(leap(x)&&(x<y||slot>59))n--;
+for(let x=2027;x<=y;x++){if(x<y||slot>112)n--;if(leap(x)&&(x<y||slot>59))n--}
 return ROT[mod(n,ROT.length)]})(),num=day+1;
+/* The puzzle number counts up from 1 January 2026 and never repeats; the date beside it makes shared results easy to place. */
+const dateLabel=now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),numLabel=`No. ${num} · ${dateLabel}`;
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 st.stats=Object.assign({played:0,won:0,streak:0,best:0,dist:[0,0,0,0,0,0],last:null},st.stats||{});
 let g,busy=false;
@@ -478,7 +482,7 @@ let k=practice?Math.floor(Math.random()*list.length):mod(day*5+Math.floor(day/li
 showPhoto(sc.k,list[k],true)};
 /* Practice rounds only: step through the remembered photos (swipe, trackpad, arrow keys or the ‹ › buttons). The daily puzzle keeps its own photo. */
 /* The header line under the title: on phones the scene name goes on its own line. */
-const setSub=()=>$('#sub').innerHTML=`${g.practice?'Practice round':'No. '+num}<span class="scn"><span aria-hidden="true"> · </span>${sc.n}</span>`;
+const setSub=()=>$('#sub').innerHTML=`${g.practice?'Practice round':'No. '+num}<span class="scn"><span aria-hidden="true"> · </span>${g.practice?'':dateLabel+' · '}${sc.n}</span>`;
 const navUI=()=>{const on=!!(g&&g.practice)&&shots.length>1;['#prevPhoto','#nextPhoto'].forEach(b=>$(b).hidden=!on);$('#photoCount').hidden=!on||shotAt<0;
 if(on){$('#prevPhoto').disabled=shotAt===0;$('#nextPhoto').disabled=shotAt===shots.length-1;$('#photoCount').textContent=`${shotAt+1} / ${shots.length}`}requestAnimationFrame(()=>fit())};
 const stepPhoto=d=>{if(!g?.practice||shots.length<2)return;const i=shotAt<0?shots.length-1:Math.min(shots.length-1,Math.max(0,shotAt+d));if(i===shotAt)return;
@@ -652,7 +656,7 @@ $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the pu
 const PLAY_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/';
 /* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
 const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
-$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?(cb()?'🟧':'🟩'):s==='near'?(cb()?'🟦':'🟨'):'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\n${inviteText()}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
+$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword ${numLabel} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?(cb()?'🟧':'🟩'):s==='near'?(cb()?'🟦':'🟨'):'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\n${inviteText()}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
 /* Quests done and ripples (how many people joined in) are kept on this device only. Today's answer can be changed, and the totals follow. */
 st.q=Object.assign({done:0,rip:0},st.q||{});
 const qSave=()=>{try{const o=JSON.parse(localStorage.getItem(KEY))||{};o.q=st.q;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
