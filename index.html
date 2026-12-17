@@ -11,6 +11,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3b9a4f">
 <meta name="apple-mobile-web-app-title" content="Earthword">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="Earthword">
 <meta property="og:description" content="A daily climate and nature word game for kids and families.">
 <meta property="og:image" content="https://bearhenson.github.io/earthword/og.png">
@@ -21,12 +24,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('earthword-cb')==='1')document.documentElement.dataset.cb='';if(localStorage.getItem('earthword-big')==='1')document.documentElement.dataset.big=''}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--brand:#3b9a4f;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.58));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#c3cfc0,#4a5a52);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--ok:#3b9a4f;--near:#e6b021;--no:light-dark(#858d87,#59625c);--accent:#0f7a8a}
+:root{color-scheme:light dark;--brand:#3b9a4f;--brandInk:light-dark(#2b7a3c,#86d394);--nearInk:#2a2104;--ink:light-dark(#1c2a22,#eef4ee);--soft:light-dark(#4d5d53,#b5c4ba);--panel:light-dark(rgba(251,252,247,.92),rgba(13,22,19,.88));--glass:light-dark(rgba(251,252,247,.6),rgba(13,22,19,.58));--solid:light-dark(#fbfcf7,#121c18);--line:light-dark(#c3cfc0,#4a5a52);--key:light-dark(#e1e9de,#34433c);--keyh:light-dark(#d0dccc,#435449);--kb:light-dark(#fff,#6c6c70);--kbFn:light-dark(#b8bdc6,#46464a);--kbOn:light-dark(#d5d8de,#8b8b90);--kbInk:light-dark(#000,#fff);--kbNo:light-dark(#858d87,#2a2d2c);--kbNoInk:light-dark(#fff,#8d948f);--ok:#3b9a4f;--near:#e6b021;--no:light-dark(#858d87,#59625c);--accent:#0f7a8a}
 /* Colour-blind tiles: orange for the right spot, blue for another spot. */
 :root[data-cb]{--ok:#d4661c;--near:#2f7fc1;--nearInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+/* Home-screen app: pin the page to the screen so iOS can never scroll it up under the clock. */
+@media (display-mode:standalone){body{position:fixed;inset:0;height:auto}}
 body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
 #scene{position:fixed;inset:0;z-index:0}
 #scene svg{width:100%;height:100%;display:block}
@@ -79,10 +84,17 @@ main{touch-action:pan-y pinch-zoom;flex:1;display:flex;flex-direction:column;gap
 .row.win .tile{animation:hop .45s ease both}
 #keys{width:100%;display:flex;flex-direction:column;gap:7px;user-select:none;-webkit-user-select:none}
 .kr{display:flex;gap:5px;justify-content:center}
-.k{flex:1 1 0;max-width:44px;height:clamp(46px,7vh,56px);border:0;border-radius:10px;background:var(--key);color:var(--ink);font:600 19px Fredoka,sans-serif;cursor:pointer;padding:0;touch-action:pan-y pinch-zoom}
-.k:hover{background:var(--keyh)}
-.k.wide{max-width:70px;flex:1.6 1 0;font-size:15px}
-.k.ok{background:var(--ok);color:#fff}.k.near{background:var(--near);color:var(--nearInk)}.k.no{background:var(--no);color:#fff}
+/* On-screen keyboard: styled after the iPhone keyboard (white keys, grey function keys, a soft bottom edge, a delete key shaped like an arrow). */
+.k{flex:1 1 0;max-width:44px;height:clamp(46px,7vh,56px);border:0;border-radius:9px;background:var(--kb);color:var(--kbInk);font:400 23px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;cursor:pointer;padding:0;touch-action:pan-y pinch-zoom;box-shadow:0 1px 0 rgba(0,0,0,.32);display:inline-flex;align-items:center;justify-content:center}
+.k:hover{filter:brightness(.97)}
+.k:active{background:var(--kbOn)}
+.k.wide{max-width:66px;flex:1.5 1 0;font-size:16px;background:var(--kbFn)}
+.k.wide:active{background:var(--kb)}
+.k.wide.ready{background:var(--brand);color:#fff;font-weight:600}
+.k svg{width:27px;height:20px;pointer-events:none}
+.k.ok{background:var(--ok);color:#fff;font-weight:500}.k.near{background:var(--near);color:var(--nearInk);font-weight:500}.k.no{background:var(--kbNo);color:var(--kbNoInk)}
+.kr.mid{padding:0 5%}
+@media (max-width:360px){.k.wide{font-size:14px}.k{font-size:21px}}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:9;background:var(--ink);color:var(--solid);font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);text-align:center}
@@ -145,7 +157,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 /* Phones on their side: board on the left, hint and keyboard on the right. */
 @media (orientation:landscape) and (max-height:560px){header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:0}.chip{padding-top:3px;padding-bottom:3px}.card{flex-direction:row;width:min(100%,880px);padding:12px 16px;gap:18px;border-radius:22px}.side{display:flex;flex-direction:column;gap:10px;flex:1 1 0;min-width:260px;max-width:460px}main{gap:4px;padding-top:2px}}
 /* Tablets such as iPad: a bigger board and keys. */
-@media (min-width:700px) and (min-height:900px){.card{width:min(100%,580px);gap:20px}.k{max-width:54px;height:62px;font-size:22px}.k.wide{max-width:86px;font-size:17px}.kr{gap:6px}#keys{gap:8px}#hint{font-size:17px}}
+@media (min-width:700px) and (min-height:900px){.card{width:min(100%,580px);gap:20px}.k{max-width:54px;height:62px;font-size:26px}.k.wide{max-width:86px;font-size:18px}.kr{gap:6px}#keys{gap:8px}#hint{font-size:17px}}
 /* Settings */
 .opts{display:grid;gap:10px;margin:14px 0 18px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;border:2px solid transparent;border-radius:16px;background:var(--key);color:var(--ink);font:inherit;text-align:left;padding:10px 14px;cursor:pointer}
@@ -163,7 +175,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 :root[data-big] body{font-size:19px}
 :root[data-big] #hint{font-size:18px}:root[data-big] #hint b,:root[data-big] .fact b{font-size:18px}
 :root[data-big] .sheet p,:root[data-big] .perks,:root[data-big] .ex span,:root[data-big] .fact{font-size:19px}
-:root[data-big] .k{font-size:22px}:root[data-big] .k.wide{font-size:17px}
+:root[data-big] .k{font-size:26px}:root[data-big] .k.wide{font-size:18px}
 :root[data-big] #sub{font-size:16px}:root[data-big] #credit,:root[data-big] #photoCount{font-size:15px}
 :root[data-big] .stats span,:root[data-big] .small,:root[data-big] .opt small{font-size:16px}
 :root[data-big] .btn,:root[data-big] .snd,:root[data-big] .opt b{font-size:19px}
@@ -804,7 +816,8 @@ const SAY={ok:'in the right spot',near:'in another spot',no:'not in the word'};
 const rowText=(w,a,n)=>`Guess ${n}: ${w}. `+score(w,a).map((s,i)=>`${w[i]}, ${SAY[s]}`).join('; ')+'.';
 let sayT;const say=m=>{const el=$('#say');el.textContent='';clearTimeout(sayT);sayT=setTimeout(()=>el.textContent=m,60)};
 const KR=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'];
-$('#keys').innerHTML=KR.map(r=>`<div class="kr">${[...r].map(c=>c==='+'?'<button class="k wide" data-k="Enter">Enter</button>':c==='-'?'<button class="k wide" data-k="Backspace" aria-label="Delete">⌫</button>':`<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
+const DEL='<svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.2 2.5H24a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H9.2L1.8 10Z"/><path d="M13.3 6.6l6.8 6.8M20.1 6.6l-6.8 6.8"/></svg>';
+$('#keys').innerHTML=KR.map((r,i)=>`<div class="kr${i===1?' mid':''}">${[...r].map(c=>c==='+'?'<button class="k wide" data-k="Enter">Enter</button>':c==='-'?'<button class="k wide" data-k="Backspace" aria-label="Delete">'+DEL+'</button>':`<button class="k" data-k="${c}">${c}</button>`).join('')}</div>`).join('');
 const mini=(w,cls)=>[...w].map((c,i)=>`<div class="tile ${cls[i]||''}" aria-hidden="true">${c}</div>`).join('');
 const ex=(id,w,cls,label)=>{const e=$(id);e.innerHTML=mini(w,cls);e.setAttribute('role','img');e.setAttribute('aria-label',label)};
 ex('#ex1','OCEAN',['ok'],'Example: OCEAN');ex('#ex2','CORAL',['','','near'],'Example: CORAL');ex('#ex3','STING',['no','no','no','no','no'],'Example: STING');
@@ -822,7 +835,7 @@ const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys'
 $('#hint').hidden=done||!miss;if(!done&&miss){$('#hint b').textContent=`💡 Hint ${miss} of 5`;$('#hint span').textContent=hintFor(miss)}rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.querySelectorAll('.tile')].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row';
  r.querySelector('.sr').textContent=w?rowText(w,a,ri+1):cur?`Guess ${ri+1}, typing: ${[...cur].join(' ')}.`:''});
 g.guesses.forEach(w=>score(w,a).forEach((s,i)=>{const p=ks[w[i]];if(s==='ok'||(s==='near'&&p!=='ok')||!p)ks[w[i]]=s}));
-document.querySelectorAll('.k[data-k]').forEach(b=>{const k=b.dataset.k,s=ks[k];b.className='k'+(k.length>1?' wide':'')+(s?' '+s:'');if(k.length===1)b.setAttribute('aria-label',s?`${k}, ${SAY[s]}`:k)});
+document.querySelectorAll('.k[data-k]').forEach(b=>{const k=b.dataset.k,s=ks[k];b.className='k'+(k.length>1?' wide':'')+(s?' '+s:'')+(k==='Enter'&&g.cur.length===5?' ready':'');if(k.length===1)b.setAttribute('aria-label',s?`${k}, ${SAY[s]}`:k)});
 setSub();fit()};
 
 /* Size the tiles to the space this screen really has: a small phone, a phone on its side, an iPad or a desktop window. */
@@ -831,7 +844,7 @@ const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),ms=getComputedSty
  const room=m.clientHeight-px(ms.paddingTop)-px(ms.paddingBottom)-navH,padV=px(cs.paddingTop)+px(cs.paddingBottom),padH=px(cs.paddingLeft)+px(cs.paddingRight);
  let h,w;if(cs.flexDirection==='row'){h=room-padV;w=card.clientWidth-padH-px(cs.columnGap)-260}else{h=room-(card.offsetHeight-b.offsetHeight);w=card.clientWidth-padH}
  b.style.setProperty('--t',Math.floor(Math.max(16,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(w-4*gap)/5,(h-5*gap)/6)))+'px')};
-addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
+addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
 let tt;const toast=(m,ms=1800)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
