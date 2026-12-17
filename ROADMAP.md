@@ -6,9 +6,12 @@ As of 17 December 2026. Notion is the master copy of this file.
 
 ## Vision and principles
 
-Earthword is a free daily word game that leaves kids and families a little happier about the planet and a little more ready to help it. The game is in good shape; the biggest gap is the second half of the goal, turning a moment of joy into a small action.
+Earthword is a free daily word game that leaves kids and families a little happier about the planet and a little more ready to help it. The game is in good shape, and the second half of the goal, turning a moment of joy into action, has begun with daily team quests.
 
-- **Joy first.** Every screen should feel warm and playful, never preachy or scary.
+The action half follows Scott's Four Levels of Action: 1, me; 2, friends and family; 3, community and local institutions (school, club, team, place of worship, work); 4, policy, laws and the economy. Living on a healthy planet is the world's largest team sport, so the game invites players mostly to Levels 2 and 3: doing something fun with people they know, in places they already belong. Every invitation is tied to a real solution from [Project Drawdown](https://drawdown.org/explorer) and [Regeneration.org](https://www.regeneration.org/nexus). The full brainstorm is in [docs/ACTION-IDEAS.md](https://app.notion.com/p/439f3e505ea38139877bfdabdb1ae68b).
+
+- **Joy first.** Every screen should feel warm and playful, never preachy or scary. "If it's not fun, you're done!"
+- **Invite, don't instruct.** Actions are games, dares and parties to do together, always optional, with no guilt, doom or carbon scores.
 - **Hopeful facts.** Facts celebrate what nature does and what people are doing right.
 - **Kid-safe and private.** No accounts, ads, trackers or data leaving the device.
 - **Simple to run.** One self-contained page on GitHub Pages, no build step, no server costs.
@@ -21,19 +24,21 @@ Earthword is live at [bearhenson.github.io/earthword](https://bearhenson.github.
 
 | Area | What's shipped |
 | --- | --- |
-| Daily puzzle | 733 five-letter climate and nature words, no repeats for two years, a date never gets the same word as an earlier year, FROGS on 29 February, EARTH on Earth Day, a dated puzzle number, answers scrambled out of the page source |
+| Daily puzzle | 733 five-letter climate and nature words, no repeats for two years, a date never gets the same word as an earlier year, FROGS on 29 February, EARTH on Earth Day, a dated puzzle number, answers scrambled out of the page source, and only real words count as guesses (a Settings switch lets young players try any letters) |
 | Hints | Three hand-written teaching hints, then first letter, then first and last letters |
 | Facts | A random "Did you know?" planet fact after each game, never about the answer |
 | Look and feel | Four hand-drawn scenes plus 48 credited Unsplash photos, never matching the word's theme |
 | Practice | Unlimited practice words, each with a fresh scene and photo |
-| Sharing | Copy result with emoji grid, the fact (answer blanked) and a play link |
+| Team quests | A daily quest to do with family and friends or your community, tied to a real Drawdown or Regeneration solution, with "Invite someone" and "We did it!" |
+| Ripples | How many people have joined your quests, added up on the device |
+| Sharing | Copy result with emoji grid, the fact (answer blanked), today's team quest as an invitation and a play link |
 | Stats | Games played, win rate, streaks and guess distribution, stored on the device |
 | Learning | A 📖 Wikipedia button beside the word in the results, with a hand-checked article for every word |
 | Sounds | Five calm background sounds made in the browser, with a volume slider |
 | Accessibility | Settings for colour-blind tiles and bigger text, spoken guesses and hints, and full keyboard play |
 | Phones and tablets | A board that sizes itself to the screen, a side-by-side layout on phones held sideways, an iPhone-style keyboard, a home-screen icon, and light and dark themes that follow the device |
 
-Not yet in the game: offline play, anything about taking action, and any way to know how many people play.
+Not yet in the game: offline play and any way to know how many people play.
 
 ## Now: launch-ready by 1 January 2027
 
@@ -48,19 +53,27 @@ The aim for the next two weeks is a game that's ready to share widely on New Yea
 
 ## Next: January to March 2027, from joy to action
 
-This phase adds the "invite action" half of the goal, keeping every action small, free and doable by a child with a grown-up.
+This phase adds the "invite action" half of the goal, keeping every action free, fun and doable by a child with a grown-up, and leaning toward doing it together (Levels 2 and 3). The first three ideas from the brainstorm shipped early, on 17 December 2026, to see how people like them.
 
-- [ ] **Today's tiny action.** After the puzzle, one doable idea linked to the day's theme, such as "Turn off a light you're not using" or "Spot three birds today". Tap "I did it!" to mark it.
-- [ ] **Earth Helper badges.** Gentle rewards stored on the device for streaks and actions: Seedling, Sapling, Old Oak, and so on.
-- [ ] **Leaf garden.** A small picture that grows a leaf or flower for each day played and each action done, visible in stats.
+- [x] **Today's team quest.** After the puzzle, one playful quest linked to the day's word, to do with family and friends or your school, club, team or place of worship, such as a seed swap, a backyard bioblitz or asking your team to go bottle-free. Each quest names the real solution behind it. Done 17 December 2026 with 66 quests across nine worlds.
+- [x] **Quest invites in sharing.** "Invite someone" shares the quest with a play link, and "Copy result" adds it as an invitation ("You in?"). Done 17 December 2026.
+- [x] **Ripples.** "We did it!" asks how many people joined you, and the game adds up how far your quests have rippled, counting people, not points. Done 17 December 2026.
+- [ ] **More quests.** Wildlife words come up on about a third of days but have only eight quests, so write more there first, and add any favourite examples from Scott's talks.
+- [ ] **Pick your worlds.** A setting where players choose favourite worlds (oceans, forests, wildlife, food, energy, getting around, stuff, people, land and water) so quests lean toward what they love.
+- [ ] **A garden that loves teamwork.** The leaf garden: a picture in stats that grows a leaf for each day played, a flower for each family quest and a tree for each community quest.
+- [ ] **Team badges.** Gentle rewards stored on the device, named after nature's teamwork: Mycelium Maker (shared a quest with five people), Hive Hero (ten family quests), Beaver Builder (a community quest), Murmuration (ripples reach 50), Old Oak (a year of play).
+- [ ] **Idea postcards.** Ready-made, cheerful fill-in postcards kids can print or send to a coach, head teacher, scout leader or librarian with an idea for their group (Level 3).
+- [ ] **Weekend Big Quest.** A bigger group quest once a week, such as a litter-pick treasure hunt, a backyard bioblitz, solar-oven s'mores or a repair afternoon.
+- [ ] **Challenge a friend.** Send a practice word as a challenge link ("Can you beat my 4?"), with the word hidden in the link.
 - [ ] **Family mode.** An "easy" setting for younger kids that shows the first letter at the start and allows extra guesses.
-- [ ] **Theme weeks.** Group words so that, say, Ocean Week or Pollinator Week lands around matching dates (World Wildlife Day 3 March, International Day of Forests 21 March).
-- [ ] **Grown-up corner.** A short page for parents and teachers on how to talk about climate hopefully, with links to trusted kid-friendly sources.
+- [ ] **Theme weeks.** Group words and quests so that, say, Ocean Week or Pollinator Week lands around matching dates (World Wildlife Day 3 March, International Day of Forests 21 March), each ending with its Big Quest.
+- [ ] **Grown-up corner.** A short page for parents and teachers: the four levels, how to talk about climate hopefully, printable family and class punch lists in the spirit of Regeneration.org's, and links to Drawdown Explorer, Drawdown's SHIFT guide and the Regeneration Nexus. Level 4 (policy, laws and the economy) lives here.
 
 ## Later: April 2027 and beyond
 
 Bigger ideas worth doing once the game has steady players, with Earth Day on 22 April 2027 as the natural moment for a wider push.
 
+- [ ] **Real kids did this.** Now and then, a true, fact-checked story of kids or families who changed something in their community, told as an adventure.
 - [ ] **Earth Day event.** A special puzzle set or a week of bonus words, and a shareable "I played Earthword for Earth Day" card.
 - [ ] **Classroom edition.** A teacher page with the week's words, hints as discussion prompts, and a printable worksheet.
 - [ ] **More languages.** Spanish first, with its own five-letter word list and facts written for kids, not translated word by word.
@@ -77,7 +90,8 @@ Success is families coming back and saying it made them smile or do something ki
 | --- | --- | --- |
 | Daily players | 100 a day | A privacy-friendly, cookie-free visit counter (only if Scott agrees) |
 | Families who come back | Half of play-testers still playing after two weeks | Ask the play-test families |
-| Tiny actions done | Players tap "I did it!" on a third of days | Counted on each device; shared only if someone chooses to tell us |
+| Team quests done | Players tap "We did it!" on a third of days | Counted on each device; shared only if someone chooses to tell us |
+| Ripples | Most quests done with at least one other person | Each device's ripple count; shared only if someone chooses to tell us |
 | Joy | Kids ask to play it | Feedback from families and teachers |
 
 ## Open questions
@@ -87,3 +101,5 @@ Success is families coming back and saying it made them smile or do something ki
 - Should the game keep the name Earthword, and does it need its own web address?
 - Which nature or climate charities, if any, would Scott be happy to link to?
 - Is Spanish the right first extra language?
+- How do families like the team quests, and what should they be called: Quests, Missions, Dares or Team Plays?
+- Should the game name and link Drawdown and Regeneration.org beside quests, or only in the grown-up corner?
