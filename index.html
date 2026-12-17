@@ -447,7 +447,7 @@ const leap=y=>y%4===0&&(y%100!==0||y%400===0);let n=Math.round((Date.UTC(y,now.g
 for(let x=2027;x<=y;x++){if(x<y||slot>112)n--;if(leap(x)&&(x<y||slot>59))n--}
 return ROT[mod(n,ROT.length)]})(),num=day+1;
 /* The puzzle number counts up from 1 January 2026 and never repeats; the date beside it makes shared results easy to place. */
-const dateLabel=now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),numLabel=`No. ${num} · ${dateLabel}`;
+const dateLabel=now.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),numLabel=`No. ${num} · ${dateLabel}`;
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 st.stats=Object.assign({played:0,won:0,streak:0,best:0,dist:[0,0,0,0,0,0],last:null},st.stats||{});
 let g,busy=false;
