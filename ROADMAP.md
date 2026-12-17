@@ -2,7 +2,7 @@
 
 ![Earthword logo](brand/logo.png)
 
-As of 16 December 2026. Notion is the master copy of this file.
+As of 17 December 2026. Notion is the master copy of this file.
 
 ## Vision and principles
 
@@ -28,8 +28,12 @@ Earthword is live at [bearhenson.github.io/earthword](https://bearhenson.github.
 | Practice | Unlimited practice words, each with a fresh scene and photo |
 | Sharing | Copy result with emoji grid, the fact (answer blanked) and a play link |
 | Stats | Games played, win rate, streaks and guess distribution, stored on the device |
+| Learning | A 📖 Wikipedia button beside the word in the results, with a hand-checked article for every word |
+| Sounds | Five calm background sounds made in the browser, with a volume slider |
+| Accessibility | Settings for colour-blind tiles and bigger text, spoken guesses and hints, and full keyboard play |
+| Phones and tablets | A board that sizes itself to the screen, a side-by-side layout on phones held sideways, an iPhone-style keyboard, a home-screen icon, and light and dark themes that follow the device |
 
-Not yet in the game: offline play, a dark theme, anything about taking action, and any way to know how many people play.
+Not yet in the game: offline play, anything about taking action, and any way to know how many people play.
 
 ## Now: launch-ready by 1 January 2027
 
