@@ -50,4 +50,10 @@ Background photos are by the photographers credited in the game, used under the 
 
 This is Scott's first Claude project which seemed appropriate for a "Hello World" equivalent. :)
 
-***Scott is also testing Notion integration for all Markdown files so hoping that this sentence (which was typed in Notion) will get picked up and sync’d with his Mac and GitHub.*** 😂
+### 👋🏽 Contact:
+
+---
+
+If you would like to contact me to discuss this project, our wonderful planet, or just to say hello please send me an e-mail:
+
+**[scott.henson@outlook.com](mailto:scott.henson@outlook.com)**
