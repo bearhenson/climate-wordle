@@ -5,6 +5,7 @@ Changes players can see, newest first. Earthword goes live from `main` with no v
 ## 2026-12-17
 
 ### Added
+- A check on pull requests that flags code changes without a CHANGELOG line (add the `no changelog` label for changes nobody will notice).
 - Team quests: a daily thing to do together with family, friends or your community, with "Invite someone", "We did it!" and ripples.
 - Two years of words: 367 new words for 2027. A date never gets the same word as in an earlier year, and every Earth Day from 2027 is EARTH.
 - The puzzle's date beside its number, written the way the player's device writes dates (short numbers on narrow phones).
