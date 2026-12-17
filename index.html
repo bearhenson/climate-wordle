@@ -31,8 +31,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 /* Home-screen app: pin the page to the screen so iOS can never scroll it up under the clock. */
-/* iOS home-screen apps can report a screen shorter than the phone (a blank band at the bottom), so JS sets --appH to the real screen height there. */
-@media (display-mode:standalone){body{position:fixed;inset:0 0 auto;height:var(--appH,100%)}#scene,#photo,#leaves,.over{bottom:auto;height:var(--appH,100%)}}
+/* iOS home-screen app: it starts one status bar short (a blank band at the bottom) unless the root is 100vh, which makes iOS grow it to the full screen.
+   See github.com/LivingSparks10/ios-pwa-status-bar-gap */
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}}
 body{touch-action:pan-y pinch-zoom;background:#9fd3e8;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
 #scene{position:fixed;inset:0;z-index:0}
 #scene svg{width:100%;height:100%;display:block}
@@ -845,8 +846,7 @@ const fit=()=>{const m=$('main'),card=$('.card'),b=$('#board'),ms=getComputedSty
  const room=m.clientHeight-px(ms.paddingTop)-px(ms.paddingBottom)-navH,padV=px(cs.paddingTop)+px(cs.paddingBottom),padH=px(cs.paddingLeft)+px(cs.paddingRight);
  let h,w;if(cs.flexDirection==='row'){h=room-padV;w=card.clientWidth-padH-px(cs.columnGap)-260}else{h=room-(card.offsetHeight-b.offsetHeight);w=card.clientWidth-padH}
  b.style.setProperty('--t',Math.floor(Math.max(16,Math.min(innerWidth>=700&&innerHeight>=900?80:64,(w-4*gap)/5,(h-5*gap)/6)))+'px')};
-const appH=()=>{if(!(navigator.standalone||matchMedia('(display-mode:standalone)').matches))return;const a=screen.width,b=screen.height,port=matchMedia('(orientation:portrait)').matches,h=Math.max(innerHeight,port?Math.max(a,b):Math.min(a,b));document.documentElement.style.setProperty('--appH',h+'px')};appH();
-addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});addEventListener('resize',()=>{appH();fit()});window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
+addEventListener('scroll',()=>{if(scrollY||scrollX)scrollTo(0,0)},{passive:true});addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);document.fonts?.ready.then(fit);
 
 let tt;const toast=(m,ms=1800)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
