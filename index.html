@@ -117,6 +117,23 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .wiki:hover{background:var(--keyh)}
 .fact{background:light-dark(#e8f3e4,#1c2c24);border-radius:18px;padding:14px 16px;margin:4px 0 18px}
 .fact b{display:block;font:600 16px Fredoka,sans-serif;color:var(--brandInk);margin-bottom:2px}
+/* Today's team quest: a playful thing to do with family, friends or your community, in the results pop-up. */
+.quest{border:2px solid light-dark(#cfe5c8,#2c4a36);border-radius:18px;padding:14px 16px;margin:0 0 18px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-bottom:4px}
+.qh b{font:600 16px Fredoka,sans-serif;color:var(--brandInk)}
+.lvl{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:light-dark(#e8f3e4,#1c2c24);color:var(--ink);white-space:nowrap}
+.sheet .quest p{margin:0 0 6px}
+.qsol{display:block;font-size:14px;color:var(--soft);margin-bottom:12px}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px}
+.qbtns .btn{min-height:44px;font-size:16px}
+.quest [hidden]{display:none}
+.qn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qn button{white-space:nowrap;min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--key);color:var(--ink);font:600 16px Fredoka,sans-serif;cursor:pointer;padding:0 8px}
+.qn button[aria-pressed=true]{background:var(--brand);color:#fff}
+.qrip{margin-top:10px;padding:10px 12px;border-radius:12px;background:light-dark(#e3f1f7,#16293a);font-size:15px}
+.qrip b{font:700 20px Fredoka,sans-serif}
+.linkish{border:0;background:none;color:var(--brandInk);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:4px 0;margin-top:4px}
+:root[data-big] .qh b,:root[data-big] .qbtns .btn,:root[data-big] .qn button{font-size:18px}:root[data-big] .qsol,:root[data-big] .lvl,:root[data-big] .qrip{font-size:17px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;margin-bottom:14px}
 .stats b{display:block;font:700 30px/1.1 Fredoka,sans-serif}
 .stats span{font-size:14px;color:var(--soft)}
@@ -228,6 +245,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <li><span aria-hidden="true">💡</span><span><b>Fun Earth hints.</b> Missed a guess? You'll get a hint that teaches you something about the word.</span></li>
       <li><span aria-hidden="true">⚙️</span><span><b>Easy to see.</b> Tap the gear for colour-blind tiles (orange and blue) or bigger text, or to let young players guess any five letters. You can play with a keyboard too.</span></li>
       <li><span aria-hidden="true">🌍</span><span><b>Fun facts.</b> Finish the puzzle to discover a surprise fact about our planet. It's never about the day's word.</span></li>
+      <li><span aria-hidden="true">🤝</span><span><b>Team quests.</b> Each day brings a fun quest to do with your family, friends, school or club. Tell us how many joined you and watch your ripples grow!</span></li>
     </ul>
     <div class="acts"><button class="btn" data-close>Let's play</button></div>
   </div>
@@ -273,6 +291,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <h2 id="endH">Brilliant!</h2>
     <div class="endw"><div class="mini" id="endWord"></div><a class="wiki" id="endWiki" target="_blank" rel="noopener"><span aria-hidden="true">📖</span><span class="t" aria-hidden="true">Wikipedia</span></a></div>
     <div class="fact" id="endFact"><b>Did you know?</b><span></span></div>
+    <section class="quest" id="quest" aria-labelledby="qH">
+      <div class="qh"><b id="qH">🤝 Today's team quest</b><span class="lvl" id="qLvl"></span></div>
+      <p id="qText"></p>
+      <span class="qsol" id="qSol"></span>
+      <div class="qbtns" id="qBtns"><button class="btn" id="qDone">We did it! 🎉</button><button class="btn alt" id="qInvite">Invite someone</button></div>
+      <div id="qAsk" hidden><p id="qAskP">Hooray! How many people joined you?</p><div class="qn" id="qNums" role="group" aria-labelledby="qAskP"></div></div>
+      <div class="qrip" id="qRip" role="status" hidden></div>
+    </section>
     <div class="stats" id="stats"></div>
     <div class="dist" id="dist"></div>
     <div class="acts">
@@ -479,6 +505,86 @@ const TH={forest:/tree|forest|wood|leaf|leaves|pine|fung|moss|jungle|rainforest/
 const themes=t=>Object.keys(TH).filter(k=>TH[k].test(t));
 const pickFact=(idx,seed)=>{const re=stem(W[idx][0]),mine=themes(wordText(idx));for(const strict of [true,false])for(let n=0;n<W.length;n++){const i=mod(seed+n*37,W.length);if(i!==idx&&!re.test(W[i][1])&&!(strict&&themes(W[i][1]).some(t=>mine.includes(t))))return i}return mod(idx+1,W.length)};
 const fact=()=>W[g.fact??pickFact(g.idx,slot*53+29)][1];
+
+/* ---------- today's team quest ---------- */
+/* One playful thing to do together each day, with family and friends (Level 2) or a school, club, team or place of worship (Level 3), from Scott's Four Levels of Action.
+   Each quest is [world, level, the real solution behind it (from Project Drawdown and Regeneration.org), the quest]. Level c = family and friends, b = community.
+   Today's word picks the world through its first hint's emoji; days whose word has no world (weather, science, space) take each world in turn. */
+const QW={ocean:'🐠 🌊 🐋 🐟 🐚 ⛵ 🏝️',forest:'🌱 🍄 🍁 🌻',wild:'🐾 🐦 🦎 🐛 🐸 🐝 🐣 🦁 🐘 🐆 🕷️ 🦉 🐐 🦔 🌸',food:'🍎 🌾 🐄',energy:'⚡ 💡 ☀️ 💨 🔥',move:'🚲 🚋 ⛺ 🥾 🧭',stuff:'♻️ 🏠 🏙️ 🎁 👖 🔧 ⚙️ 🧣 🎨',people:'💚 💪 📚 😊 ❤️',water:'🏞️ 💧 ❄️ 🌍 🌋'};
+const LVL={c:'👨‍👩‍👧 Family & friends',b:'🏘️ Your community'};
+const QUESTS=[
+['ocean','c','Less plastic','Litter safari! On your next family walk, race to fill one bag with litter (gloves on). Prize for the weirdest find. Street litter often ends up in the sea.'],
+['ocean','c','Seaweed farming','Seaweed snack test: try a seaweed snack with your crew and rate it from one to five waves. Seaweed farms help clean the sea as they grow!'],
+['ocean','b','Protecting oceans','Ask your class, scouts or club to adopt a stretch of beach, river or creek and plan a clean-up party, with snacks.'],
+['ocean','c','Less plastic','Bottle-free week: dare your family to go a whole week without buying a plastic bottle. Decorate your refillable bottles first!'],
+['ocean','b','Protecting oceans','Rain in a street drain flows to rivers and the sea. Ask your school or neighbourhood group about painting fish beside the drains so everyone remembers.'],
+['ocean','c','Protecting oceans','Ocean movie night: watch an ocean documentary with your crew, then everyone draws their favourite creature.'],
+['ocean','c','Sustainable seafood','Fish detective: next time your family buys fish, hunt the pack for a sustainable fishing label. Who spots it first?'],
+['forest','b','Planting trees','Ask your school, club or place of worship if you can plant a tree together. Give it a name and measure it every season!'],
+['forest','c','Protecting forests','Tree hug count: find the oldest-looking tree near you with your crew. Hold hands around it. How many people does it take?'],
+['forest','c','Planting trees','Acorn adventure: collect acorns or other tree seeds with your family and try growing a baby tree in a pot.'],
+['forest','c','Protecting forests','Bark rubbing party: take paper and crayons on a walk and collect rubbings from five different trees. Can your friends guess which is which?'],
+['forest','c','Planting trees','Try a search engine that plants trees, like Ecosia, for your family\'s searches this week. Count how many trees you help plant!'],
+['forest','b','Recycling paper','Paper trail: with your class, find out where your school\'s used paper goes. Could every room have a paper recycling box?'],
+['wild','b','Pollinators','Pitch a bee corner to your school or club: one patch left wild for bees and butterflies. Make a sign for it!'],
+['wild','c','Pollinators','Seed bombs! Mix soil, a little clay and wildflower seeds with your family, roll them into balls and give them to friends.'],
+['wild','c','Biodiversity','Backyard bioblitz: how many different living things can your crew spot in one hour? Plants, bugs and birds all count!'],
+['wild','c','Biodiversity','Build a bug hotel with your family from sticks, pine cones and hollow stems. Give it a fancy hotel name!'],
+['wild','c','Rewilding','Ask your family to let one corner of the garden or yard grow wild this season, then see who moves in.'],
+['wild','b','Biodiversity','Join a bird count with your class or club, like the Big Garden Birdwatch or the Great Backyard Bird Count. Every bird counts!'],
+['wild','c','Biodiversity','Wildlife café: set out a shallow dish of water with a few stones in it for bees and birds. Keep a family log of your visitors.'],
+['wild','b','Wildlife corridors','Hedgehog highway: ask your neighbours about a small gap under the fence so little animals can roam from garden to garden.'],
+['food','c','Plant-rich diets','Meat-free Monday: cook a plant-powered dinner with your family and give it a silly restaurant name.'],
+['food','c','Less food waste','Wonky veg hunt: at the shops, pick the funniest-shaped fruit or veg and name it. Wonky food tastes just as good!'],
+['food','c','Less food waste','Leftover chef: invent a dinner from leftovers with your family, then give it a star rating.'],
+['food','b','Community gardens','Ask your school, club or place of worship about starting a community garden bed. Who will grow the biggest pumpkin?'],
+['food','c','Compost','Compost countdown: start a compost bin or tub with your family. Who will spot the first worm?'],
+['food','c','Growing food','Seed swap! Everyone at dinner plants a seed on the windowsill. Bet on whose sprouts first.'],
+['food','b','Less food waste','Lunchbox challenge: dare your class to have a zero-waste lunch day. Whose lunch makes no rubbish at all?'],
+['food','c','Regenerative farming','Visit a farmers\' market with your crew and ask a farmer what they love about their soil.'],
+['energy','c','Solar power','Sun spotters: count the solar panels you can see on one walk or drive with your crew. Can you beat it next time?'],
+['energy','b','Solar power','Ask your school, club or place of worship: could the roof have solar panels? Write the idea down together and give it to whoever is in charge.'],
+['energy','c','Saving energy','Light patrol: choose a family Light Captain for the week to switch off lights nobody is using.'],
+['energy','c','Saving energy','Draught detectives: on a chilly day, hunt for sneaky draughts around windows and doors with a feather or a tissue.'],
+['energy','c','Solar power','Solar s\'mores: build a solar oven from a pizza box and foil with your crew, then try to melt chocolate with sunshine.'],
+['energy','c','Saving energy','Cosy jumper night: turn the heating down a notch, put on your snuggliest jumpers and have a hot chocolate party.'],
+['energy','b','Saving energy','Ask your teacher if your class can be energy detectives and check which lights and screens are left on after school.'],
+['energy','c','Wind power','Pinwheel power: make paper pinwheels with your crew and find the windiest spot nearby. Wind turbines love spots like that too!'],
+['move','c','Walking and cycling','Wheels week: dare your crew to bike, scoot or walk to one place you would normally drive.'],
+['move','b','Walking and cycling','Ask your school about a walking bus: families walk to school together, like a bus with legs!'],
+['move','c','Public transport','Bus or train adventure: plan a family day out by train, tram or bus. Who can spot the most interesting thing out of the window?'],
+['move','b','Car sharing','Ask your club or team about sharing lifts to games, and design a fun carpool chart together.'],
+['move','b','Walking and cycling','Ask your school if there is a safe place to park bikes and scooters. If not, help write a letter asking for one.'],
+['move','c','Walking and cycling','Bike pit stop: with a grown-up, pump the tyres and oil the chain of every bike in the family, then go for a ride.'],
+['move','c','Walkable towns','Street explorers: on foot, find three places within 15 minutes\' walk of home that you have never been to.'],
+['stuff','c','Repair and reuse','Fix-it day: find something broken at home and fix it together instead of throwing it away. Glue, tape and imagination!'],
+['stuff','c','Sharing things','Swap party: invite friends to swap toys, books or clothes you have outgrown. Everyone goes home with something new to them!'],
+['stuff','b','Less plastic','Ask your team or club to swap throwaway water bottles for refillable ones. Decorate them in your team colours!'],
+['stuff','c','Recycling','Recycling race: time your family sorting the recycling the right way. Can you beat your record next week?'],
+['stuff','b','Sharing things','Ask your library about a library of things, where people borrow tools, games and tents instead of buying them.'],
+['stuff','c','Repair and reuse','Patch it proud: learn to sew on a button or patch a hole with a grown-up. Make the patch bright and bold!'],
+['stuff','c','Less waste','Wrap it differently: wrap your next present in newspaper, a scarf or a drawing. Go for the most creative wrapping ever!'],
+['people','c','Hope','Hope hunt: at dinner, everyone shares one piece of good news about nature or people helping the planet.'],
+['people','b','Education','Share an Earthword fact with your class and ask everyone to name their favourite place in nature.'],
+['people','c','Education','Story club: read a nature story with your family or friends and talk about your favourite part.'],
+['people','b','Community','Kindness crew: with your club or place of worship, help a neighbour with their garden or shopping.'],
+['people','c','Imagination','Postcard from the future: with your crew, draw a postcard from your town in 2050 showing everything you hope for. Stick it on the fridge!'],
+['people','b','Community','Ask your school or club what green thing they are proud of, then make a thank-you card for the people who made it happen.'],
+['people','c','Education','Teach a grown-up: show someone in your family something about nature they did not know. Kids are great teachers!'],
+['people','b','Using your voice','With your class, write to your mayor or council about one thing that would make your area greener. Leaders love letters from kids!'],
+['water','c','Saving water','Rain catchers: set out a bucket or water butt with your family and use the rain to water your plants.'],
+['water','c','Saving water','Shower song challenge: everyone in the family picks a short song and finishes their shower before it ends.'],
+['water','b','Clean rivers','Ask your school, scouts or club to join a river, pond or creek clean-up day.'],
+['water','c','Healthy soil','Soil safari: dig up one spoonful of soil with your crew and count the tiny creatures. Healthy soil is full of life!'],
+['water','c','Saving water','Drip detectives: check every tap in your home with your family. Found a drip? Tell the grown-up in charge!'],
+['water','b','Wetlands','Ask your school if a rain garden could catch water from the roof and grow wildflowers at the same time.'],
+['water','c','Wetlands','Water walk: visit a pond, river or wetland with your crew and spot three things that live in or near the water.']];
+const WORLDS=Object.keys(QW);
+/* Today's quest comes from today's daily word, never a practice word, so the whole family gets the same quest. Quests that name the answer are skipped. */
+const quest=(()=>{const [a,,h]=W[daily],re=stem(a);
+const wd=WORLDS.find(k=>QW[k].split(' ').some(x=>h[0].startsWith(x)))||WORLDS[mod(day,WORLDS.length)];
+const pool=QUESTS.filter(q=>q[0]===wd&&!re.test(q[3])),list=pool.length?pool:QUESTS.filter(q=>!re.test(q[3]));
+return list[mod(day*5+Math.floor(day/list.length),list.length)]})();
 const hintFor=n=>{const [a,,h]=W[g.idx];return n<=3?h[n-1]:n===4?`It starts with ${a[0]}.`:`${a[0]} _ _ _ ${a[4]}`};
 const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done)$('#doneFact span').textContent=fact();
 $('#hint').hidden=done||!miss;if(!done&&miss){$('#hint b').textContent=`💡 Hint ${miss} of 5`;$('#hint span').textContent=hintFor(miss)}rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.querySelectorAll('.tile')].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row';
@@ -515,7 +621,7 @@ const pct=s.played?Math.round(s.won/s.played*100):0;
 $('#stats').innerHTML=[[s.played,'Played'],[pct,'Win %'],[s.streak,'Streak'],[s.best,'Best']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
 const mx=Math.max(1,...s.dist),me=!g.practice&&w?g.guesses.length-1:-1;
 $('#dist').innerHTML=s.dist.map((v,i)=>`<div class="bar"><span>${i+1}</span><i class="${i===me?'me':''}" style="width:${Math.max(8,v/mx*100)}%">${v}</i></div>`).join('');
-$('#copyBtn').hidden=g.practice;open('#endOver')};
+$('#copyBtn').hidden=g.practice;showQuest();open('#endOver')};
 
 const record=()=>{if(g.practice||st.last===day)return;const s=st.stats,w=won();s.played++;if(w){s.won++;s.dist[g.guesses.length-1]++;s.streak=st.lastWin===day-1?s.streak+1:1;s.best=Math.max(s.best,s.streak);st.lastWin=day}else s.streak=0;st.last=day;save()};
 
@@ -546,7 +652,29 @@ $('#statBtn').addEventListener('click',()=>over()?showEnd():toast('Finish the pu
 const PLAY_URL=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://bearhenson.github.io/earthword/';
 /* Hide the answer (and its other forms) in a fact, so a shared result doesn't spoil the puzzle. */
 const hide=(f,a)=>{const st=[a.toLowerCase().replace(/s$/,''),...(ALT[a]||[])].sort((x,y)=>y.length-x.length);return f.replace(new RegExp(st.join('|'),'gi'),'_____')};
-$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?(cb()?'🟧':'🟩'):s==='near'?(cb()?'🟦':'🟨'):'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
+$('#copyBtn').addEventListener('click',async()=>{const a=ans(),txt=`Earthword No. ${num} ${won()?g.guesses.length:'X'}/6\n\n`+g.guesses.map(w=>score(w,a).map(s=>s==='ok'?(cb()?'🟧':'🟩'):s==='near'?(cb()?'🟦':'🟨'):'⬜').join('')).join('\n')+`\n\n🌍 Did you know?\n${hide(fact(),a)}\n\n${inviteText()}\n\nPlay Earthword: ${PLAY_URL}`;try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch(e){toast('Copy is blocked here')}});
+/* Quests done and ripples (how many people joined in) are kept on this device only. Today's answer can be changed, and the totals follow. */
+st.q=Object.assign({done:0,rip:0},st.q||{});
+const qSave=()=>{try{const o=JSON.parse(localStorage.getItem(KEY))||{};o.q=st.q;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const QN=[['Just me',0],['1',1],['2',2],['3',3],['4',4],['5+',5]];
+$('#qNums').innerHTML=QN.map(([l,n])=>`<button data-n="${n}"${n===5?' aria-label="5 or more"':''} aria-pressed="false">${l}</button>`).join('');
+const ripText=()=>{const q=st.q,t=q.day===day?q.today:null,ppl=n=>n===1?'1 person':n+' people';
+return [t===null?'':t?`🎉 Quest done, and ${ppl(t)} joined you!`:'🎉 Quest done! Next time, invite someone and watch the ripples grow.',`🌊 Your quests have rippled out to <b>${ppl(q.rip)}</b> so far, from <b>${q.done}</b> ${q.done===1?'quest':'quests'}.`].filter(Boolean).join('<br>')};
+const showQuest=()=>{const [,lv,sol,txt]=quest,q=st.q,doneToday=q.day===day;
+$('#qText').textContent=txt;$('#qLvl').textContent=LVL[lv];$('#qSol').textContent='🔎 A real climate solution: '+sol;
+$('#qBtns').hidden=doneToday;$('#qAsk').hidden=true;
+document.querySelectorAll('#qNums button').forEach(b=>b.setAttribute('aria-pressed',doneToday&&+b.dataset.n===q.today));
+const r=$('#qRip');r.hidden=!q.done;if(q.done)r.innerHTML=ripText()+(doneToday?'<br><button class="linkish" id="qChange">Change how many joined</button>':'')};
+$('#qDone').addEventListener('click',()=>{$('#qBtns').hidden=true;$('#qAsk').hidden=false;$('#qNums button').focus()});
+$('#quest').addEventListener('click',e=>{if(e.target.id==='qChange'){$('#qAsk').hidden=false;$('#qRip').hidden=true;$('#qNums [aria-pressed=true]')?.focus();return}
+const b=e.target.closest('#qNums button');if(!b)return;const n=+b.dataset.n,q=st.q;
+if(q.day===day)q.rip-=q.today;else{q.done++;q.day=day}q.today=n;q.rip+=n;qSave();showQuest();leaves();$('#qRip').focus?.();say('Quest done! Your quests have rippled out to '+q.rip+(q.rip===1?' person':' people')+'.')});
+$('#qRip').tabIndex=-1;
+/* Invite: the phone's share sheet where there is one, else copy the invitation. The answer never appears in it. */
+const inviteText=()=>`🤝 Today's Earthword team quest: ${hide(quest[3],W[daily][0])} You in?`;
+$('#qInvite').addEventListener('click',async()=>{const text=inviteText();
+if(navigator.share){try{await navigator.share({text,url:PLAY_URL});return}catch(e){if(e.name==='AbortError')return}}
+try{await navigator.clipboard.writeText(text+'\n\nPlay Earthword: '+PLAY_URL);toast('Invitation copied. Paste it to your crew!',2400)}catch(e){toast('Copy is blocked here')}});
 $('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));showScene(i,true);closeAll();paint();toast(shots.length>1?'Practice round! Swipe to change the picture':'Practice round: new word!',2400)});
 
 /* ---------- settings: colour-blind tiles, bigger text and real words only, remembered on this device ---------- */
