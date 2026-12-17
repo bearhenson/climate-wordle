@@ -17,11 +17,11 @@ Earthword is a free daily word game that leaves kids and families a little happi
 
 ## Where the game is today
 
-Earthword is live at [bearhenson.github.io/earthword](https://bearhenson.github.io/earthword/) with a full year of words and most of the core game done.
+Earthword is live at [bearhenson.github.io/earthword](https://bearhenson.github.io/earthword/) with two years of words and most of the core game done.
 
 | Area | What's shipped |
 | --- | --- |
-| Daily puzzle | 366 five-letter climate and nature words, one per date, same word each year, FROGS on 29 February |
+| Daily puzzle | 732 five-letter climate and nature words, no repeats for two years, a date never gets the same word as an earlier year, FROGS on 29 February, answers scrambled out of the page source |
 | Hints | Three hand-written teaching hints, then first letter, then first and last letters |
 | Facts | A random "Did you know?" planet fact after each game, never about the answer |
 | Look and feel | Four hand-drawn scenes plus 48 credited Unsplash photos, never matching the word's theme |
@@ -37,14 +37,14 @@ Not yet in the game: offline play, anything about taking action, and any way to 
 
 ## Now: launch-ready by 1 January 2027
 
-The aim for the next two weeks is a game that's ready to share widely on New Year's Day, when the word cycle starts over.
+The aim for the next two weeks is a game that's ready to share widely on New Year's Day, when 366 brand-new words begin.
 
 - [ ] **Play-test with real families.** Five or so kids of different ages play for a week; note words that are too hard and hints that confuse.
 - [x] **Accessibility pass.** Colour-blind tile option (blue and orange), screen-reader labels on tiles, keyboard play, readable text sizes. Done 16 December 2026: a Settings button with colour-blind tiles and bigger text, spoken guesses and hints, and full keyboard play.
 - [x] **Phone polish.** Check small screens, iPad and landscape; fix any overlap with the photo credit or keyboard. Done 16 December 2026: the board sizes itself to the screen, phones on their side get a side-by-side layout, and iPads get bigger tiles and keys.
 - [x] **Link previews.** A title, description and picture so a shared link looks inviting in Messages, WhatsApp and email. Done 16 December 2026 with the new logo.
 - [ ] **Home-screen app and offline play.** A web app manifest, icon and offline cache, so families can tap an icon and play on a car trip. The manifest and Earthword icons are done (16 December 2026); offline play is still to do.
-- [ ] **Word list check.** Read all 366 facts for accuracy and tone, and confirm December and January words are easy enough for new players.
+- [ ] **Word list check.** Read all 732 facts for accuracy and tone (the 366 new ones for 2027 most of all), and confirm December and January words are easy enough for new players.
 
 ## Next: January to March 2027, from joy to action
 
@@ -66,7 +66,7 @@ Bigger ideas worth doing once the game has steady players, with Earth Day on 22 
 - [ ] **More languages.** Spanish first, with its own five-letter word list and facts written for kids, not translated word by word.
 - [ ] **Six-letter and four-letter modes.** Shorter words for little ones, longer ones for confident readers.
 - [ ] **Community word ideas.** A simple form where families suggest words and facts for next year's list.
-- [ ] **A second year of words.** A fresh 366 for 2028, so returning players get new puzzles.
+- [x] **A second year of words.** A fresh 366 so returning players get new puzzles. Done 17 December 2026: 366 new words arrive in 2027, then the first year's words come back in a new order.
 - [ ] **Partner links.** Optional "learn more" links to a few trusted nature and climate charities for kids, chosen by Scott.
 
 ## How we measure success

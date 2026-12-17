@@ -406,9 +406,18 @@ aurora:[
 /* ---------- state ---------- */
 const KEY='earthword-v1',$=s=>document.querySelector(s),mod=(a,b)=>((a%b)+b)%b;
 const now=new Date(),day=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(2026,0,1))/864e5);
-/* One word per calendar date: slot 0 is 1 January and slot 365 is 31 December, counted in a leap year so 29 February (slot 59) has its own word. */
+/* slot: the calendar date, 0 for 1 January to 365 for 31 December, counted in a leap year so 29 February is 59. */
 const slot=Math.round((Date.UTC(2024,now.getMonth(),now.getDate())-Date.UTC(2024,0,1))/864e5);
-const daily=mod(slot*17+5,W.length),num=day+1;
+/* Which word is today's. 2026 keeps its first schedule: the first 366 words, one per calendar date (mod(slot*17+5,366)).
+   From 2027 every 29 February is FROGS, and the other days walk through all the other words (ROT) in turn, one a day, so no word comes back for two years.
+   ROT starts with the words added for 2027, then the first 366 (FROGS left out) starting at the 148th; the cycle is 731 days long, and because
+   365 and 731 share no factor, from 2027 on a date only gets the same word again after 731 years. Change the list's length and every day from 2027 changes. */
+const daily=(()=>{const y=now.getFullYear();if(y<2027)return mod(slot*17+5,366);
+const frogs=W.findIndex(e=>e[0]==='FROGS');if(slot===59)return frogs;
+const old=[...Array(366).keys()].filter(i=>i!==frogs),ROT=[...Array(W.length-366).keys()].map(i=>i+366).concat(old.slice(147),old.slice(0,147));
+const leap=y=>y%4===0&&(y%100!==0||y%400===0);let n=Math.round((Date.UTC(y,now.getMonth(),now.getDate())-Date.UTC(2027,0,1))/864e5);
+for(let x=2028;x<=y;x++)if(leap(x)&&(x<y||slot>59))n--;
+return ROT[mod(n,ROT.length)]})(),num=day+1;
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 st.stats=Object.assign({played:0,won:0,streak:0,best:0,dist:[0,0,0,0,0,0],last:null},st.stats||{});
 let g,busy=false;
