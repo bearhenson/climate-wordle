@@ -8,7 +8,7 @@ and untar each .tgz into a folder named after it):
   wordlist-english 1.2.1 (SCOWL, Kevin Atkinson): sizes 10 to 70 in American,
     British, Canadian and Australian spelling, to catch spellings the first misses.
   naughty-words 1.2.0 (CC-BY-4.0) plus the BLOCK list below: rude words left out.
-Every answer in the game's W list is always kept.
+Every answer in the game's word list (words.js) is always kept.
 
 Usage: python3 tools/build-words.py <folder with the untarred packages>
 """
@@ -31,7 +31,9 @@ BLOCK -= {'sucks', 'fecal'}  # harmless words on the naughty-words list
 
 page = pathlib.Path(__file__).resolve().parent.parent / 'index.html'
 html = page.read_text()
-answers = {w.lower() for w in re.findall(r'^\["([A-Z]{5})"', html, re.M)}
+sys.path.insert(0, str(page.parent / 'tools'))
+from words import load  # tools/words.py unscrambles words.js
+answers = {e[0].lower() for e in load()['W']}
 final = ''.join(sorted((words - BLOCK) | answers)).upper()
 html, n = re.subn(r'const WORDS="[A-Z]*";', f'const WORDS="{final}";', html)
 assert n == 1, 'WORDS line not found'
