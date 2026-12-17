@@ -1,0 +1,51 @@
+# Changelog
+
+Changes players can see, newest first. Earthword goes live from `main` with no version numbers, so entries are grouped by the day they shipped, in the [Keep a Changelog](https://keepachangelog.com) style. When you ship a change players will notice, add a line under today's date (start the section if it isn't there).
+
+## 2026-12-17
+
+### Added
+- Team quests: a daily thing to do together with family, friends or your community, with "Invite someone", "We did it!" and ripples.
+- Two years of words: 367 new words for 2027. A date never gets the same word as in an earlier year, and every Earth Day from 2027 is EARTH.
+- The puzzle's date beside its number, written the way the player's device writes dates (short numbers on narrow phones).
+- Only real words count as guesses, with a Settings switch to allow any letters.
+
+### Changed
+- The answers moved out of the page source into a scrambled `words.js`.
+- An iPhone-style keyboard with a clear delete key.
+- A see-through board card so the photo shows on small screens; swipe photos from anywhere on the screen.
+- A redrawn Settings gear.
+
+### Fixed
+- The home-screen app fills the whole iPhone screen, with no blank band at the bottom, and stays clear of the clock.
+
+## 2026-12-16
+
+### Added
+- Settings with colour-blind tiles and bigger text, spoken guesses and hints, and full keyboard play.
+- A 📖 Wikipedia button beside the word in the results pop-up.
+- Calm sounds, swiping between practice photos, and links to each photo on Unsplash.
+- The Earthword logo in the header, How to play, the tab and home-screen icons.
+
+### Changed
+- The project was renamed Earthword, with a new repository name and web address.
+- Every practice word gets a fresh scene.
+- The board sizes itself to the screen, with a side-by-side layout on phones held sideways.
+
+## 2026-12-15
+
+### Added
+- A link to play the game in shared results.
+
+## 2026-12-12
+
+### Changed
+- End-of-game facts and backgrounds never relate to the day's word.
+
+## 2026-12-11
+
+### Added
+- First release: a daily five-letter climate and nature word, 366 of them.
+- A teaching hint after each missed guess.
+- A "Did you know?" fact after solving, also in the copied result.
+- A daily Unsplash nature photo behind the puzzle, credited to its photographer.
