@@ -20,7 +20,7 @@ Earthword is one static web page with no server, framework or build step. GitHub
 
 ## How a day's puzzle comes together
 
-1. **Date to word.** The puzzle number counts days from 1 January 2026. In 2026 each date has its own word from the first 366. From 2027, 29 February is always FROGS and 22 April is always EARTH, and every other day steps through the remaining 731 words in turn, so a word returns only after 731 days and a date repeats a word only after 731 years.
+1. **Date to word.** The puzzle number counts days from 1 January 2026. In 2026 each date has its own word from the first 366. From 2027 the days step through the words in turn, so a word returns only after about two years and a date repeats a word only after hundreds of years.
 2. **Scene and photo.** The scene is picked by date, skipping any scene that shares the word's theme. The photo is one of that scene's 12 Unsplash photos, loaded straight from Unsplash at a size that fits the screen, with the drawn scene showing until it arrives.
 3. **Hints and fact.** The three hints come from the word's entry; hints 4 and 5 give letters. The end-of-game fact is drawn at random from a different word.
 4. **Team quest.** The emoji at the start of the word's first hint picks the quest's world; any quest that would name the answer is skipped. Everyone gets the same quest that day.

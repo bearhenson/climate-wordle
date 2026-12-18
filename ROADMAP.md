@@ -24,7 +24,7 @@ Earthword is live at [bearhenson.github.io/earthword](https://bearhenson.github.
 
 | Area | What's shipped |
 | --- | --- |
-| Daily puzzle | 733 five-letter climate and nature words, no repeats for two years, a date never gets the same word as an earlier year, FROGS on 29 February, EARTH on Earth Day, a dated puzzle number, answers scrambled out of the page source, and only real words count as guesses (a Settings switch lets young players try any letters) |
+| Daily puzzle | 733 five-letter climate and nature words, no repeats for two years, a date never gets the same word as an earlier year, a dated puzzle number, answers scrambled out of the page source, and only real words count as guesses (a Settings switch lets young players try any letters) |
 | Hints | Three hand-written teaching hints, then first letter, then first and last letters |
 | Facts | A random "Did you know?" planet fact after each game, never about the answer |
 | Look and feel | Four hand-drawn scenes plus 48 credited Unsplash photos, never matching the word's theme |
