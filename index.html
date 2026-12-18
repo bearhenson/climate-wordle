@@ -244,7 +244,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <ul class="perks">
       <li><span aria-hidden="true">🏞️</span><span><b>A new scene every day.</b> Each day brings a new word and a new forest, ocean, mountain or aurora scene, picked so it never gives the word away.</span></li>
       <li><span aria-hidden="true">💡</span><span><b>Fun Earth hints.</b> Missed a guess? You'll get a hint that teaches you something about the word.</span></li>
-      <li><span aria-hidden="true">⚙️</span><span><b>Easy to see.</b> Tap the gear for colour-blind tiles (orange and blue) or bigger text, or to let young players guess any five letters. You can play with a keyboard too.</span></li>
+      <li><span aria-hidden="true">⚙️</span><span><b>Easy to see.</b> Tap the gear for colour-blind tiles (orange and blue) or bigger text, to let young players guess any five letters, or to turn hints off. You can play with a keyboard too.</span></li>
       <li><span aria-hidden="true">🌍</span><span><b>Fun facts.</b> Finish the puzzle to discover a surprise fact about our planet. It's never about the day's word.</span></li>
       <li><span aria-hidden="true">🤝</span><span><b>Team quests.</b> Each day brings a fun quest to do with your family, friends, school or club. Tell us how many joined you and watch your ripples grow!</span></li>
     </ul>
@@ -280,6 +280,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <button class="opt" id="optCb" role="switch" aria-checked="false"><span class="cbdemo" aria-hidden="true"><span class="tile ok">A</span><span class="tile near">B</span></span><span><b>Colour-blind tiles</b><small>Orange for the right spot, blue for another spot.</small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="opt" id="optBig" role="switch" aria-checked="false"><span aria-hidden="true" style="font:700 22px Fredoka,sans-serif;width:56px;text-align:center;flex:none">Aa</span><span><b>Bigger text</b><small>Larger hints, facts and buttons.</small></span><span class="sw" aria-hidden="true"></span></button>
       <button class="opt" id="optWords" role="switch" aria-checked="true"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">📖</span><span><b>Real words only</b><small>Each guess must be a real word. Turn this off to let young players try any five letters.</small></span><span class="sw" aria-hidden="true"></span></button>
+      <button class="opt" id="optHints" role="switch" aria-checked="true"><span aria-hidden="true" style="font-size:26px;width:56px;text-align:center;flex:none">💡</span><span><b>Hints</b><small>A hint after each missed guess. Turn this off for an extra challenge.</small></span><span class="sw" aria-hidden="true"></span></button>
     </div>
     <p class="small">You can also play with a keyboard: type letters, press Enter to guess and Backspace to undo.</p>
     <div class="acts"><button class="btn" data-close>Back to the puzzle</button></div>
@@ -592,9 +593,10 @@ const quest=(()=>{const [a,,h]=W[daily],re=stem(a);
 const wd=WORLDS.find(k=>QW[k].split(' ').some(x=>h[0].startsWith(x)))||WORLDS[mod(day,WORLDS.length)];
 const pool=QUESTS.filter(q=>q[0]===wd&&!re.test(q[3])),list=pool.length?pool:QUESTS.filter(q=>!re.test(q[3]));
 return list[mod(day*5+Math.floor(day/list.length),list.length)]})();
+let hintsOn=true;try{hintsOn=localStorage.getItem('earthword-nohints')!=='1'}catch(e){}
 const hintFor=n=>{const [a,,h]=W[g.idx];return n<=3?h[n-1]:n===4?`It starts with ${a[0]}.`:`${a[0]} _ _ _ ${a[4]}`};
 const paint=()=>{const a=ans(),ks={},done=over(),miss=g.guesses.length;$('#keys').hidden=done;$('#doneFact').hidden=!done;if(done)$('#doneFact span').textContent=fact();
-$('#hint').hidden=done||!miss;if(!done&&miss){$('#hint b').textContent=`💡 Hint ${miss} of 5`;$('#hint span').textContent=hintFor(miss)}rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.querySelectorAll('.tile')].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row';
+$('#hint').hidden=done||!miss||!hintsOn;if(!done&&miss&&hintsOn){$('#hint b').textContent=`💡 Hint ${miss} of 5`;$('#hint span').textContent=hintFor(miss)}rows.forEach((r,ri)=>{const w=g.guesses[ri],cur=ri===g.guesses.length?g.cur:'',res=w?score(w,a):null;[...r.querySelectorAll('.tile')].forEach((t,i)=>{const c=w?w[i]:cur[i]||'';t.textContent=c;t.className='tile'+(res?' '+res[i]:c?' full':'');});r.className='row';
  r.querySelector('.sr').textContent=w?rowText(w,a,ri+1):cur?`Guess ${ri+1}, typing: ${[...cur].join(' ')}.`:''});
 g.guesses.forEach(w=>score(w,a).forEach((s,i)=>{const p=ks[w[i]];if(s==='ok'||(s==='near'&&p!=='ok')||!p)ks[w[i]]=s}));
 document.querySelectorAll('.k[data-k]').forEach(b=>{const k=b.dataset.k,s=ks[k];b.className='k'+(k.length>1?' wide':'')+(s?' '+s:'')+(k==='Enter'&&g.cur.length===5?' ready':'');if(k.length===1)b.setAttribute('aria-label',s?`${k}, ${SAY[s]}`:k)});
@@ -638,7 +640,7 @@ if(checkWords()&&!WORDSET.has(w)){r.classList.remove('shake');void r.offsetWidth
 busy=true;const res=score(w,ans()),D=reduce?0:260;
 [...r.querySelectorAll('.tile')].forEach((t,i)=>{t.style.animationDelay=i*D/1000+'s';if(!reduce)t.classList.add('flip');setTimeout(()=>{t.classList.remove('full');t.classList.add(res[i])},i*D+D)});
 setTimeout(()=>{g.guesses.push(w);g.cur='';[...r.querySelectorAll('.tile')].forEach(t=>t.style.animationDelay='');paint();save();busy=false;
- const n=g.guesses.length;say(rowText(w,ans(),n)+(won()?' You got it!':over()?` The word was ${ans()}.`:` Hint ${n} of 5: ${hintFor(n)}`));
+ const n=g.guesses.length;say(rowText(w,ans(),n)+(won()?' You got it!':over()?` The word was ${ans()}.`:hintsOn?` Hint ${n} of 5: ${hintFor(n)}`:''));
  if(won()){record();r.classList.add('win');[...r.querySelectorAll('.tile')].forEach((t,i)=>t.style.animationDelay=i*.08+'s');leaves();toast(['Genius!','Brilliant!','Splendid!','Great work!','Nice one!','Phew!'][g.guesses.length-1]);setTimeout(showEnd,1500)}
  else if(over()){record();toast('The word was '+ans(),2600);setTimeout(showEnd,1400)}},5*D+D+60)};
 
@@ -684,7 +686,7 @@ if(navigator.share){try{await navigator.share({text,url:PLAY_URL});return}catch(
 try{await navigator.clipboard.writeText(text+'\n\nPlay Earthword: '+PLAY_URL);toast('Invitation copied. Paste it to your crew!',2400)}catch(e){toast('Copy is blocked here')}});
 $('#practiceBtn').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*W.length);while(i===daily||i===g.idx);g={idx:i,practice:true,guesses:[],cur:''};g.fact=pickFact(i,Math.floor(Math.random()*W.length));showScene(i,true);closeAll();paint();toast(shots.length>1?'Practice round! Swipe to change the picture':'Practice round: new word!',2400)});
 
-/* ---------- settings: colour-blind tiles, bigger text and real words only, remembered on this device ---------- */
+/* ---------- settings: colour-blind tiles, bigger text, real words only and hints, remembered on this device ---------- */
 const root=document.documentElement,cb=()=>'cb' in root.dataset;
 const OPTS={optCb:['cb','earthword-cb'],optBig:['big','earthword-big']};
 const showOpts=()=>Object.entries(OPTS).forEach(([id,[d]])=>$('#'+id).setAttribute('aria-checked',d in root.dataset));
@@ -696,6 +698,9 @@ const checkWords=()=>!anyWord;
 const showWords=()=>$('#optWords').setAttribute('aria-checked',checkWords());
 $('#optWords').addEventListener('click',()=>{anyWord=!anyWord;try{localStorage.setItem('earthword-anyword',anyWord?'1':'0')}catch(e){}showWords()});
 showWords();
+/* Hints: on unless someone turns them off on this device; switching shows or hides today's hint straight away. */
+$('#optHints').addEventListener('click',()=>{hintsOn=!hintsOn;try{localStorage.setItem('earthword-nohints',hintsOn?'0':'1')}catch(e){}$('#optHints').setAttribute('aria-checked',hintsOn);paint();fit()});
+$('#optHints').setAttribute('aria-checked',hintsOn);
 $('#setBtn').addEventListener('click',()=>open('#setOver'));
 
 $('#prevPhoto').addEventListener('click',()=>stepPhoto(-1));
